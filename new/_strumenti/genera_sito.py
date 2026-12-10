@@ -181,20 +181,38 @@ def fmt_date(iso):
     y, m, d = iso.split("-")
     return f"{d}.{m}.{y[2:]}"
 
+# nome corto per il tabellone (se manca si usa il titolo)
+TABELLONE = {
+    "2026-12-19": "Colli Fiorentini",
+    "2026-07-26": "Fornace Sonora",
+    "2026-07-25": "Mugello Sonoro",
+    "2026-07-03": "Pullulat",
+    "2026-04-18": "Concerto per la Palestina",
+}
+STILE_TABELLONE = "solari"   # "solari" (palette girevoli) oppure "led" (led arancione)
+
 def board_rows(evs, past):
+    ordine = sorted(ev[0] for ev in EVENTS)          # binario = numero progressivo del concerto
     rows = []
     for iso, g, ora, t, luogo, citta, link, internal in evs:
         href = ("{R}" + link) if internal else link
         ext = '' if internal else ' target="_blank" rel="noopener"'
-        label = "Biglietto" if internal else "Post"
-        rows.append(f'''<tr data-date="{iso}">
-  <td class="c-date">{g} {fmt_date(iso)}</td>
-  <td class="c-time">{ora or "—"}</td>
-  <td class="c-dest">{e(t)}</td>
-  <td class="c-place">{e(luogo)} · {e(citta)}</td>
-  <td class="c-info"><a href="{href}"{ext}>{label} →</a></td>
-</tr>''')
+        nome = TABELLONE.get(iso, t)
+        binario = ordine.index(iso) + 1
+        note = "SUONATO" if past else "IN ORARIO"
+        y, m, d = iso.split("-")
+        label = f"{GIORNI[g]} {int(d)} {MESI_LUNGHI[int(m)]} {y}{', ore ' + ora if ora else ''}: {t}, {luogo}, {citta}"
+        rows.append(f'''<a class="row" href="{href}"{ext} data-date="{iso}" aria-label="{e(label)}">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">{g} {d}.{m}</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">{ora or "--:--"}</span></span>
+  <span class="cell c-dest"><span class="flaps">{e(nome)}</span><span class="via"><span>Ferma a: {e(t)} · {e(luogo)}, {e(citta)}</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">{binario}</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>{note}</span></span>
+</a>''')
     return "\n".join(rows)
+
+BOARD_HEAD = '''<div class="board-head" aria-hidden="true"><span></span><span>Data<i>Date</i></span><span>Ora<i>Time</i></span><span>Destinazione<i>Destination</i></span><span>Bin.<i>Plat.</i></span><span>Note<i>Remarks</i></span></div>'''
 
 # ------------------------------------------------------------------ HOME
 members_html = "\n".join(f'''<li class="rv{' rv-d' + str(i % 3) if i % 3 else ''}"><figure class="member">
@@ -238,26 +256,29 @@ home_body = f'''
       <a class="link-arrow" href="{IG}" target="_blank" rel="noopener">Le date escono prima su Instagram →</a>
     </div>
 
-    <div class="board rv" id="partenze">
-      <div class="board-top"><h3 class="board-title">Partenze <small>prossimi live</small></h3><span class="board-clock" data-clock>--:--</span></div>
-      <table>
-        <thead><tr><th>Data</th><th>Ora</th><th>Destinazione</th><th>Luogo</th><th></th></tr></thead>
-        <tbody>
+    <div class="board board--{STILE_TABELLONE} rv" id="partenze" data-board>
+      <div class="board-top"><h3 class="board-title">Partenze <i>Departures</i></h3><span class="board-clock"><span class="flaps" data-clock data-w="5">--:--</span></span></div>
+      {BOARD_HEAD}
+      <div class="rows">
 <!-- Le date si aggiungono in EVENTS nel generatore. Dopo il concerto la riga si sposta da sola negli Arrivi. -->
 {board_rows(sorted(ev for ev in EVENTS if ev[0] >= OGGI), False)}
-          <tr class="empty"{" hidden" if any(ev[0] >= OGGI for ev in EVENTS) else ""}><td colspan="5"><span class="blink">In arrivo</span>&nbsp;&nbsp; Nuove date in arrivo: stiamo sgranando accordi in sala prove. Resta sintonizzato su <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</td></tr>
-        </tbody>
-      </table>
+        <div class="row row--empty"{" hidden" if any(ev[0] >= OGGI for ev in EVENTS) else ""}>
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="cell c-date"><span class="flaps" data-w="9"></span></span>
+          <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+          <span class="cell c-dest"><span class="flaps">Nuove date in arrivo</span><span class="via"><span>Stiamo sgranando accordi in sala prove · seguici su Instagram</span></span></span>
+          <span class="cell c-bin"><span class="flaps" data-w="2"></span></span>
+          <span class="cell c-note"><span class="flaps" data-w="11"></span></span>
+        </div>
+      </div>
     </div>
 
-    <div class="board board--past rv" id="arrivi">
-      <div class="board-top"><h3 class="board-title">Arrivi <small>già suonati</small></h3></div>
-      <table>
-        <thead><tr><th>Data</th><th>Ora</th><th>Fermata</th><th>Luogo</th><th></th></tr></thead>
-        <tbody>
+    <div class="board board--{STILE_TABELLONE} board--past rv" id="arrivi" data-board>
+      <div class="board-top"><h3 class="board-title">Arrivi <i>Arrivals</i></h3></div>
+      {BOARD_HEAD}
+      <div class="rows">
 {board_rows([ev for ev in EVENTS if ev[0] < OGGI], True)}
-        </tbody>
-      </table>
+      </div>
     </div>
   </div>
 </section>

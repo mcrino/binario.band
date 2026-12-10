@@ -2,6 +2,9 @@
    BINARIO — foglio di stile unico per tutto il sito
    ========================================================= */
 /* caratteri ospitati sul sito (niente Google Fonts esterno, ok GDPR) */
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/barlowcondensed-500.woff2') format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/barlowcondensed-600.woff2') format('woff2');}
+@font-face{font-family:'Doto';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/doto-700.woff2') format('woff2');}
 @font-face{font-family:'Caveat';font-style:normal;font-weight:500 700;font-display:swap;src:url('fonts/caveat-normal-500-700.woff2') format('woff2');}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:300 700;font-display:swap;src:url('fonts/fraunces-italic-300-700.woff2') format('woff2');}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/fraunces-normal-300-700.woff2') format('woff2');}
@@ -213,67 +216,124 @@ body::after {
   .hero-logo { width: min(100%, 420px); }
 }
 
-/* ---------- TABELLONE PARTENZE / ARRIVI ---------- */
+/* ---------- TABELLONE PARTENZE / ARRIVI ----------
+   Due stili: .board--solari (palette girevoli) e .board--led (led arancione).
+   Si può provare l'altro aggiungendo ?tabellone=led (o =solari) all'indirizzo. */
 .board {
-  background: #0c0b09;
-  border: 1px solid #2a2720;
+  --cw: .74em;                 /* larghezza di una paletta */
+  --ch: 1.36em;                /* altezza di una paletta */
+  --gap: 2px;
+  --ink-flap: #f4f1e8;
+  --flap-a: #2a2a2a; --flap-b: #202020;
+  --label: #f4f1e8; --label-2: #8c8a84;
+  --lamp-on: var(--yellow);
+  font-size: clamp(13px, 1.5vw, 21px);
+  background: #0b0b0b;
+  border: 1px solid #262626;
   border-radius: 6px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .04);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04);
   overflow: hidden;
 }
 .board + .board { margin-top: 28px; }
 .board-top {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  padding: 18px clamp(16px, 3vw, 28px);
-  border-bottom: 1px solid #2a2720;
-  background: linear-gradient(#171511, #0f0e0b);
+  padding: .8em 1.1em;
+  border-bottom: 1px solid #222;
+  background: linear-gradient(#161616, #0e0e0e);
 }
-.board-title { margin: 0; font: 600 clamp(1.1rem, 2vw, 1.4rem)/1 var(--f-sans); letter-spacing: .18em; text-transform: uppercase; }
-.board-title small { font: italic 300 .85em/1 var(--f-serif); letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: .6em; }
-.board-clock { font: 600 1.25rem/1 var(--f-mono); color: var(--yellow); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-.board table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); }
-.board th {
-  text-align: left; font: 500 .66rem/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase;
-  color: var(--muted); padding: 12px clamp(10px, 2vw, 20px);
-  border-bottom: 1px solid #2a2720;
+.board-title { margin: 0; font: 600 1.5em/1 "Barlow Condensed", var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--label); }
+.board-title i { font: italic 500 .62em/1 "Barlow Condensed", var(--f-sans); letter-spacing: .04em; color: var(--label-2); margin-left: .5em; text-transform: none; }
+
+.board-head, .board .row {
+  display: grid;
+  grid-template-columns: .7em calc(9 * (var(--cw) + var(--gap))) calc(5 * (var(--cw) + var(--gap))) minmax(0, 1fr) calc(2 * (var(--cw) + var(--gap))) calc(11 * (var(--cw) + var(--gap)));
+  column-gap: 1.1em;
+  padding: .7em 1.1em;
 }
-.board td {
-  padding: 16px clamp(10px, 2vw, 20px);
-  border-bottom: 1px solid #1d1b16;
-  font-size: .95rem; text-transform: uppercase; letter-spacing: .04em;
-  vertical-align: middle;
-  font-variant-numeric: tabular-nums;
+.board-head { padding-block: .55em; border-bottom: 1px solid #1c1c1c; }
+.board-head span { font: 600 .55em/1.15 "Barlow Condensed", var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+.board-head i { display: block; font-style: italic; font-weight: 500; letter-spacing: .06em; text-transform: none; color: var(--label-2); }
+.board .row { align-items: start; border-top: 1px solid #191919; text-decoration: none; color: inherit; transition: background .2s; }
+.board .row:first-child { border-top: 0; }
+.board a.row:hover { background: rgba(255, 255, 255, .035); }
+.board a.row:hover .c-dest .f b { color: var(--yellow); }
+.board .row[hidden] { display: none; }
+
+/* palette */
+.flaps { display: inline; }
+.flaps .w { display: inline-flex; gap: var(--gap); white-space: nowrap; margin: 0 var(--gap) var(--gap) 0; vertical-align: top; }
+.f {
+  position: relative; display: inline-block; flex: none;
+  width: var(--cw); height: var(--ch);
+  font: 600 1em/var(--ch) "Barlow Condensed", var(--f-sans);
+  text-align: center; text-transform: uppercase; color: var(--ink-flap);
+  background: linear-gradient(var(--flap-a) 0 50%, var(--flap-b) 50% 100%);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 1px 1px rgba(0, 0, 0, .8);
+  overflow: hidden;
 }
-.board tr:last-child td { border-bottom: 0; }
-.board .c-date { color: var(--paper); white-space: nowrap; }
-.board .c-time { color: var(--muted); white-space: nowrap; }
-.board .c-dest { color: var(--yellow); font-weight: 600; }
-.board .c-place { color: var(--muted); font-size: .82rem; }
-.board .c-info { text-align: right; white-space: nowrap; }
-.board .c-info a {
-  font: 600 .7rem/1 var(--f-sans); letter-spacing: .16em; text-decoration: none;
-  color: var(--paper); border: 1px solid #3a352b; padding: 8px 12px; border-radius: 3px;
-  transition: background .2s, color .2s, border-color .2s;
+.f::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; background: rgba(0, 0, 0, .9); }
+.f b { display: block; font-weight: inherit; transform-origin: 50% 50%; }
+.f.flip b { animation: flap .085s ease-in; }
+@keyframes flap { from { transform: scaleY(.1); filter: brightness(.5); } }
+.f.sp { background: linear-gradient(#1a1a1a 0 50%, #151515 50%); }
+
+/* riga "Ferma a:" che scorre */
+.via { display: block; overflow: hidden; white-space: nowrap; margin-top: .25em; font: 500 .62em/1.3 var(--f-sans); letter-spacing: .04em; color: var(--label-2); }
+.via span { display: inline-block; padding-left: 100%; animation: ticker 16s linear infinite; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+.c-bin { justify-self: end; }
+.c-note .f b { color: var(--yellow); }
+.board--past .c-note .f b { color: var(--label-2); }
+
+/* spia e lampeggio del treno in partenza */
+.lamp { width: .62em; height: .62em; margin-top: calc((var(--ch) - .62em) / 2); border-radius: 50%; background: #262626; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .8); }
+.row.is-departing .lamp { background: var(--lamp-on); box-shadow: 0 0 10px var(--lamp-on), 0 0 2px #fff inset; animation: blink 1s steps(1) infinite; }
+.row.is-departing .c-note .f b { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .12; } }
+
+.board-clock .f b { color: var(--yellow); }
+
+/* --- variante LED arancione --- */
+.board--led {
+  --cw: .64em; --gap: 1px;
+  --ink-flap: #ff9a1f; --label: #ff9a1f; --label-2: #8a5a22; --lamp-on: #ff9a1f;
+  background: #050403; border-color: #2a1d10;
 }
-.board .c-info a:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
-.board tbody tr { transition: background .2s; }
-.board tbody tr:hover { background: rgba(247, 201, 76, .04); }
-.board .empty td { color: var(--paper); text-transform: none; letter-spacing: 0; font: 300 1.05rem/1.5 var(--f-serif); padding-block: 26px; }
-.board .empty a { color: var(--yellow); }
-.blink { color: var(--yellow); animation: blink 1.4s steps(1) infinite; font-family: var(--f-mono); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
-@keyframes blink { 50% { opacity: .15; } }
-.board--past .c-dest { color: var(--paper); }
+.board--led .board-top { background: #070504; border-color: #20160c; }
+.board--led .board-title, .board--led .board-head span { font-family: "Doto", var(--f-mono); font-weight: 900; letter-spacing: .06em; }
+.board--led .board-title i, .board--led .board-head i { font-family: var(--f-sans); font-weight: 400; }
+.board--led .f {
+  font: 900 1.06em/var(--ch) "Doto", var(--f-mono);
+  background: none; box-shadow: none; border-radius: 0;
+  text-shadow: 0 0 6px rgba(255, 140, 20, .8), 0 0 14px rgba(255, 120, 0, .35);
+}
+.board--led .f::after { display: none; }
+.board--led .f.sp { background: none; }
+.board--led .f.flip b { animation: led-on .12s steps(2); }
+@keyframes led-on { from { opacity: 0; } }
+.board--led .c-note .f b, .board--led .board-clock .f b { color: #ffb347; }
+.board--led.board--past .f b { color: #c77418; text-shadow: none; }
+.board--led .via { color: #b8711f; font-family: var(--f-mono); }
+.board--led .row, .board--led .board-head { border-color: #1a120a; }
+.board--led a.row:hover .c-dest .f b { color: #ffd08a; }
 
 @media (max-width: 720px) {
-  .board thead { display: none; }
-  .board tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px; border-bottom: 1px solid #1d1b16; }
-  .board td { padding: 0; border: 0; }
-  .board .c-date { grid-column: 1; font-size: .8rem; color: var(--muted); }
-  .board .c-time { display: none; }
-  .board .c-dest { grid-column: 1; font-size: 1rem; }
-  .board .c-place { grid-column: 1; }
-  .board .c-info { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-  .board .empty { display: block; }
+  .board { font-size: 13px; }
+  .via { font-size: 11px; }
+  .board-head { display: none; }
+  .board .row {
+    grid-template-columns: .7em auto auto 1fr;
+    grid-template-areas: "lamp date time bin" ". dest dest dest" ". note note note";
+    row-gap: .45em; column-gap: .8em;
+  }
+  .lamp { grid-area: lamp; } .c-date { grid-area: date; } .c-time { grid-area: time; }
+  .c-dest { grid-area: dest; } .c-bin { grid-area: bin; } .c-note { grid-area: note; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .via span { animation: none; padding-left: 0; }
+  .row.is-departing .lamp, .row.is-departing .c-note .f b { animation: none; }
 }
 
 /* ---------- STORIA: tre stazioni ---------- */
@@ -550,7 +610,6 @@ body.stage .lyric-head, body.stage .song-nav { border-color: #333; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .rv { opacity: 1; transform: none; transition: none; }
-  .blink { animation: none; }
   * { transition-duration: .01ms !important; }
 }
 

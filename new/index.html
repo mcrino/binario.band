@@ -63,59 +63,67 @@
       <a class="link-arrow" href="https://instagram.com/binario_band" target="_blank" rel="noopener">Le date escono prima su Instagram →</a>
     </div>
 
-    <div class="board rv" id="partenze">
-      <div class="board-top"><h3 class="board-title">Partenze <small>prossimi live</small></h3><span class="board-clock" data-clock>--:--</span></div>
-      <table>
-        <thead><tr><th>Data</th><th>Ora</th><th>Destinazione</th><th>Luogo</th><th></th></tr></thead>
-        <tbody>
+    <div class="board board--solari rv" id="partenze" data-board>
+      <div class="board-top"><h3 class="board-title">Partenze <i>Departures</i></h3><span class="board-clock"><span class="flaps" data-clock data-w="5">--:--</span></span></div>
+      <div class="board-head" aria-hidden="true"><span></span><span>Data<i>Date</i></span><span>Ora<i>Time</i></span><span>Destinazione<i>Destination</i></span><span>Bin.<i>Plat.</i></span><span>Note<i>Remarks</i></span></div>
+      <div class="rows">
 <!-- Le date si aggiungono in EVENTS nel generatore. Dopo il concerto la riga si sposta da sola negli Arrivi. -->
-<tr data-date="2026-12-19">
-  <td class="c-date">Sab 19.12.26</td>
-  <td class="c-time">19:00</td>
-  <td class="c-dest">Contest Colli Fiorentini — fuori gara</td>
-  <td class="c-place">Casa del Popolo · Galluzzo</td>
-  <td class="c-info"><a href="eventi/colli-fiorentini.html">Biglietto →</a></td>
-</tr>
-          <tr class="empty" hidden><td colspan="5"><span class="blink">In arrivo</span>&nbsp;&nbsp; Nuove date in arrivo: stiamo sgranando accordi in sala prove. Resta sintonizzato su <a href="https://instagram.com/binario_band" target="_blank" rel="noopener">Instagram</a>.</td></tr>
-        </tbody>
-      </table>
+<a class="row" href="eventi/colli-fiorentini.html" data-date="2026-12-19" aria-label="Sabato 19 dicembre 2026, ore 19:00: Contest Colli Fiorentini — fuori gara, Casa del Popolo, Galluzzo">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Sab 19.12</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">19:00</span></span>
+  <span class="cell c-dest"><span class="flaps">Colli Fiorentini</span><span class="via"><span>Ferma a: Contest Colli Fiorentini — fuori gara · Casa del Popolo, Galluzzo</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">5</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>IN ORARIO</span></span>
+</a>
+        <div class="row row--empty" hidden>
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="cell c-date"><span class="flaps" data-w="9"></span></span>
+          <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+          <span class="cell c-dest"><span class="flaps">Nuove date in arrivo</span><span class="via"><span>Stiamo sgranando accordi in sala prove · seguici su Instagram</span></span></span>
+          <span class="cell c-bin"><span class="flaps" data-w="2"></span></span>
+          <span class="cell c-note"><span class="flaps" data-w="11"></span></span>
+        </div>
+      </div>
     </div>
 
-    <div class="board board--past rv" id="arrivi">
-      <div class="board-top"><h3 class="board-title">Arrivi <small>già suonati</small></h3></div>
-      <table>
-        <thead><tr><th>Data</th><th>Ora</th><th>Fermata</th><th>Luogo</th><th></th></tr></thead>
-        <tbody>
-<tr data-date="2026-07-26">
-  <td class="c-date">Dom 26.07.26</td>
-  <td class="c-time">21:30</td>
-  <td class="c-dest">Contest Fornace Sonora</td>
-  <td class="c-place">Circolo ARCI Le Fornaci · Pistoia</td>
-  <td class="c-info"><a href="eventi/fornace-sonora.html">Biglietto →</a></td>
-</tr>
-<tr data-date="2026-07-25">
-  <td class="c-date">Sab 25.07.26</td>
-  <td class="c-time">21:30</td>
-  <td class="c-dest">Contest Mugello Sonoro</td>
-  <td class="c-place">Foro Boario · Borgo San Lorenzo</td>
-  <td class="c-info"><a href="eventi/mugello-sonoro.html">Biglietto →</a></td>
-</tr>
-<tr data-date="2026-07-03">
-  <td class="c-date">Ven 03.07.26</td>
-  <td class="c-time">—</td>
-  <td class="c-dest">Pullulat — Dove viaggiano le storie</td>
-  <td class="c-place">Circolo SMS · San Michele a Torri</td>
-  <td class="c-info"><a href="https://www.instagram.com/p/DZhTqy1DJFD/" target="_blank" rel="noopener">Post →</a></td>
-</tr>
-<tr data-date="2026-04-18">
-  <td class="c-date">Sab 18.04.26</td>
-  <td class="c-time">—</td>
-  <td class="c-dest">Concerto per la Palestina</td>
-  <td class="c-place">Centro Sociale «Il Pozzo» · Firenze</td>
-  <td class="c-info"><a href="https://www.instagram.com/p/DZhTqy1DJFD/" target="_blank" rel="noopener">Post →</a></td>
-</tr>
-        </tbody>
-      </table>
+    <div class="board board--solari board--past rv" id="arrivi" data-board>
+      <div class="board-top"><h3 class="board-title">Arrivi <i>Arrivals</i></h3></div>
+      <div class="board-head" aria-hidden="true"><span></span><span>Data<i>Date</i></span><span>Ora<i>Time</i></span><span>Destinazione<i>Destination</i></span><span>Bin.<i>Plat.</i></span><span>Note<i>Remarks</i></span></div>
+      <div class="rows">
+<a class="row" href="eventi/fornace-sonora.html" data-date="2026-07-26" aria-label="Domenica 26 luglio 2026, ore 21:30: Contest Fornace Sonora, Circolo ARCI Le Fornaci, Pistoia">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Dom 26.07</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">21:30</span></span>
+  <span class="cell c-dest"><span class="flaps">Fornace Sonora</span><span class="via"><span>Ferma a: Contest Fornace Sonora · Circolo ARCI Le Fornaci, Pistoia</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">4</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+<a class="row" href="eventi/mugello-sonoro.html" data-date="2026-07-25" aria-label="Sabato 25 luglio 2026, ore 21:30: Contest Mugello Sonoro, Foro Boario, Borgo San Lorenzo">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Sab 25.07</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">21:30</span></span>
+  <span class="cell c-dest"><span class="flaps">Mugello Sonoro</span><span class="via"><span>Ferma a: Contest Mugello Sonoro · Foro Boario, Borgo San Lorenzo</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">3</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+<a class="row" href="https://www.instagram.com/p/DZhTqy1DJFD/" target="_blank" rel="noopener" data-date="2026-07-03" aria-label="Venerdì 3 luglio 2026: Pullulat — Dove viaggiano le storie, Circolo SMS, San Michele a Torri">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Ven 03.07</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+  <span class="cell c-dest"><span class="flaps">Pullulat</span><span class="via"><span>Ferma a: Pullulat — Dove viaggiano le storie · Circolo SMS, San Michele a Torri</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">2</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+<a class="row" href="https://www.instagram.com/p/DZhTqy1DJFD/" target="_blank" rel="noopener" data-date="2026-04-18" aria-label="Sabato 18 aprile 2026: Concerto per la Palestina, Centro Sociale «Il Pozzo», Firenze">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Sab 18.04</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+  <span class="cell c-dest"><span class="flaps">Concerto per la Palestina</span><span class="via"><span>Ferma a: Concerto per la Palestina · Centro Sociale «Il Pozzo», Firenze</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">1</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+      </div>
     </div>
   </div>
 </section>
