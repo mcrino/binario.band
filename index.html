@@ -1,566 +1,233 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binario Band</title>
-    <link rel="icon" type="image/png" href="img/favicon.png">
-    
-    <!-- SEO BASE -->
-    <meta name="description" content="Sito ufficiale dei BINARIO, band Indie Rock fiorentina. Canzoni originali in italiano, rigorosamente artigianali, vere e quasi sempre inutili.">
-    <meta name="keywords" content="Binario band, indie rock firenze, musica emergente firenze, concerti firenze, musica italiana">
-    <meta name="author" content="Binario">
-    <link rel="canonical" href="https://binario.band/">
-
-    <!-- OPEN GRAPH (WhatsApp, Facebook, LinkedIn) -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://binario.band/">
-    <meta property="og:title" content="BINARIO | Band Indie Rock Fiorentina">
-    <meta property="og:description" content="Canzoni rigorosamente artigianali, vere e quasi sempre inutili. Scopri la band, le date dei concerti e i testi.">
-    <meta property="og:image" content="https://binario.band/img/band.png">
-
-    <!-- TWITTER CARD -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BINARIO | Band Indie Rock Fiorentina">
-    <meta name="twitter:description" content="Canzoni rigorosamente artigianali, vere e quasi sempre inutili. Scopri la band, le date dei concerti e i testi.">
-    <meta name="twitter:image" content="https://binario.band/img/band.png">
-
-    <!-- DATI STRUTTURATI SCHEMA.ORG (Google MusicGroup) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "MusicGroup",
-      "name": "Binario",
-      "url": "https://binario.band",
-      "logo": "https://binario.band/img/logo.png",
-      "image": "https://binario.band/img/band.png",
-      "description": "Band indie/rock fiorentina nata nel 2017. Repertorio originale in italiano tra rock, indie e cantautorato.",
-      "genre": ["Indie Rock", "Cantautorato", "Alternative Rock"],
-      "sameAs": [
-        "https://instagram.com/binario_band",
-        "https://www.youtube.com/@binario_band3762",
-        "https://www.facebook.com/binaro.band"
-      ],
-      "member": [
-        { "@type": "OrganizationRole", "member": { "@type": "Person", "name": "Matteo Crinò" }, "roleName": "Voce" },
-        { "@type": "OrganizationRole", "member": { "@type": "Person", "name": "Lapo Querci" }, "roleName": "Tastiere" },
-        { "@type": "OrganizationRole", "member": { "@type": "Person", "name": "Francesco Gazzaniga" }, "roleName": "Batteria" },
-        { "@type": "OrganizationRole", "member": { "@type": "Person", "name": "Jacopo D'Aniello" }, "roleName": "Basso" },
-        { "@type": "OrganizationRole", "member": { "@type": "Person", "name": "Andrea Bonacorsi" }, "roleName": "Chitarra" },
-        { "@type": "OrganizationRole", "member": { "@type": "Person", "name": "Marco Ricci" }, "roleName": "Chitarra" }
-      ]
-    }
-    </script>
-
-    <style>
-        /* --- PALETTE COLORI (Ispirata al Logo) ---
-           Sfondo Scuro: #12100e
-           Crema Logo:   #fdecc5
-           Testo Chiaro: #f5eedc
-        */
-        /* --- NAVBAR GLOBALE BINARIO --- */
-        .main-nav {
-            background-color: rgba(18, 16, 14, 0.95);
-            border-bottom: 1px solid rgba(253, 236, 197, 0.2);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(5px); /* Effetto sfocato elegante allo scorrimento */
-        }
-
-        .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo img {
-            height: 30px;
-            width: auto;
-            vertical-align: middle;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-link-item {
-            color: #f5eedc;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.25s ease;
-        }
-
-        .nav-link-item:hover,
-        .nav-link-item.active {
-            color: #fdecc5;
-            border-bottom: 2px solid #fdecc5;
-        }
-
-        /* Tasto Menu Hamburger (Mobile) */
-        .nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #fdecc5;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Responsive per Smartphone */
-        @media (max-width: 680px) {
-            .nav-toggle {
-                display: block;
-            }
-
-            .nav-menu {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                background-color: #12100e;
-                border-bottom: 1px solid rgba(253, 236, 197, 0.2);
-                padding: 15px 20px;
-                gap: 15px;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #12100e;
-            color: #f5eedc;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        header {
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .logo-container img {
-            max-width: 100%;
-            height: auto;
-            width: 450px; /* Dimensione ottimale logo orizzontale */
-            filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.7));
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            width: 100%;
-        }
-
-        /* --- SOCIAL LINKS --- */
-        .social-section {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .social-btn {
-            background-color: transparent;
-            color: #fdecc5;
-            border: 2px solid #fdecc5;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-btn:hover {
-            background-color: #fdecc5;
-            color: #12100e;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(253, 236, 197, 0.3);
-        }
-
-        /* --- SEZIONE EVENTI --- */
-        .section-title {
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #fdecc5;
-            border-bottom: 2px solid rgba(253, 236, 197, 0.2);
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-        }
-
-        .events-list {
-            margin-bottom: 50px;
-        }
-
-        .event-card {
-            background: rgba(255, 255, 255, 0.03);
-            border-left: 4px solid #fdecc5;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 0 8px 8px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.3s ease;
-        }
-
-        .event-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .event-details {
-            flex-grow: 1;
-            padding-right: 20px;
-        }
-
-        .event-date {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #fdecc5;
-            font-weight: bold;
-        }
-
-        .event-title {
-            font-size: 1.25rem;
-            margin: 5px 0;
-            font-weight: bold;
-        }
-
-        .event-location {
-            font-size: 0.9rem;
-            color: #bfae93;
-        }
-
-        .event-btn {
-            background-color: #fdecc5;
-            color: #12100e;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            white-space: nowrap;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        .event-btn:hover {
-            background-color: #fff8e7;
-            transform: scale(1.03);
-        }
-
-        /* Eventi passati con opacità ridotta */
-        .past-events .event-card {
-            border-left-color: #666;
-            opacity: 0.6;
-        }
-
-        .past-events .event-date {
-            color: #aaa;
-        }
-
-        .past-events .event-btn {
-            background-color: #555;
-            color: #eee;
-        }
-
-        .past-events .event-btn:hover {
-            background-color: #666;
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            margin-top: auto;
-            text-align: center;
-            padding: 40px 20px;
-            font-size: 0.85rem;
-            color: #777;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        footer a {
-            color: #fdecc5;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .event-card {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-            .event-btn {
-                width: 100%;
-                text-align: center;
-            }
-            .logo-container img {
-                width: 85%;
-            }
-        }
-
-        /* --- BANNER PROSSIMO LIVE --- */
-        .live-banner {
-            background: linear-gradient(90deg, #fdecc5 0%, #f5eedc 100%);
-            color: #12100e;
-            text-align: center;
-            padding: 12px 20px;
-            font-weight: bold;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 15px rgba(253, 236, 197, 0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .live-banner a {
-            color: #12100e;
-            text-decoration: underline;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-size: 0.85rem;
-            background: rgba(18, 16, 14, 0.1);
-            padding: 4px 10px;
-            border-radius: 4px;
-            transition: background 0.2s ease;
-        }
-
-        .live-banner a:hover {
-            background: rgba(18, 16, 14, 0.2);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BINARIO — band indie rock da Firenze</title>
+<meta name="description" content="BINARIO, band indie rock fiorentina dal 2017. Canzoni originali in italiano, rigorosamente artigianali, vere e quasi sempre inutili. Date dei concerti, band e testi.">
+<link rel="canonical" href="https://binario.band/">
+<meta name="theme-color" content="#14120f">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BINARIO">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://binario.band/">
+<meta property="og:title" content="BINARIO — band indie rock da Firenze">
+<meta property="og:description" content="BINARIO, band indie rock fiorentina dal 2017. Canzoni originali in italiano, rigorosamente artigianali, vere e quasi sempre inutili. Date dei concerti, band e testi.">
+<meta property="og:image" content="https://binario.band/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":"Binario","url":"https://binario.band","logo":"https://binario.band/assets/img/logo.png","image":"https://binario.band/assets/img/og.jpg","description":"Band indie rock fiorentina nata nel 2017. Repertorio originale in italiano tra rock, indie e cantautorato.","foundingDate":"2017","foundingLocation":{"@type":"Place","name":"Firenze"},"genre":["Indie Rock","Cantautorato","Alternative Rock"],"sameAs":["https://instagram.com/binario_band","https://www.youtube.com/@binario_band3762","https://www.facebook.com/binario.band"],"member":[{"@type":"OrganizationRole","member":{"@type":"Person","name":"Matteo Crinò"},"roleName":"Voce"},{"@type":"OrganizationRole","member":{"@type":"Person","name":"Lapo Querci"},"roleName":"Tastiere"},{"@type":"OrganizationRole","member":{"@type":"Person","name":"Francesco Gazzaniga"},"roleName":"Batteria"},{"@type":"OrganizationRole","member":{"@type":"Person","name":"Jacopo D'Aniello"},"roleName":"Basso"},{"@type":"OrganizationRole","member":{"@type":"Person","name":"Andrea Bonacorsi"},"roleName":"Chitarra"},{"@type":"OrganizationRole","member":{"@type":"Person","name":"Marco Ricci"},"roleName":"Chitarra"}]}
+</script>
 </head>
 <body>
-    <!-- BANNER AVVISO PROSSIMO LIVE -->
-    <div class="live-banner">
-        <span>🔥 <strong>PROSSIMO LIVE:</strong> Sabato 19 Dicembre @ Casa del Popolo Galluzzo, Firenze!</span> <a href="eventi/colli-fiorentini.html">Scopri Dettagli &rarr;</a>
-        <!-- Quando avrai una data confermata, sostituisci la riga sopra con questa qui sotto: -->
-        <!-- <span>🔥 <strong>PROSSIMO LIVE:</strong> Venerdì 15 Agosto @ Firenze Indie Festival!</span> <a href="eventi/nome-evento.html">Scopri Dettagli &rarr;</a> -->
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BINARIO — home"><img src="assets/img/logo.png" alt="BINARIO" width="1286" height="415"></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <ul class="nav" id="nav"><li><a href="index.html#live">Live</a></li><li><a href="chi-siamo.html">La band</a></li><li><a href="testi.html">Testi</a></li><li><a href="contatti.html">Contatti</a></li></ul>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="sr-only">BINARIO — band indie rock fiorentina</h1>
+      <img class="hero-logo rv" src="assets/img/logo.png" alt="" width="1286" height="415" fetchpriority="high">
+      <ul class="hero-meta rv rv-d1"><li>Indie rock</li><li>Firenze</li><li>Dal 2017</li></ul>
+      <p class="h-display rv rv-d1">Canzoni rigorosamente artigianali, vere e <em>quasi sempre inutili</em>.</p>
+      <div class="btn-row rv rv-d2">
+        <a class="btn" href="#live">Prossime date <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="testi.html">Leggi i testi</a>
+      </div>
+    </div>
+    <figure class="hero-photo rv">
+      <img src="assets/img/treno.jpg" alt="Colline viste dal finestrino di un treno, con il simbolo del binario disegnato sopra a mano" width="1080" height="1350" fetchpriority="high">
+      <figcaption class="hand">non è la Sassonia, ma rende l’idea</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="live" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Live</p><h2 class="h-display">Dove suoniamo</h2></div>
+      <a class="link-arrow" href="https://instagram.com/binario_band" target="_blank" rel="noopener">Le date escono prima su Instagram →</a>
     </div>
 
-    <!-- NAVBAR -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <img src="img/logo-trasp.png" alt="BINARIO Logo">
-            </a>
-            
-            <button class="nav-toggle" id="navToggle" aria-label="Apri Menu">
-                ☰
-            </button>
-
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link-item">Home</a></li>
-                <li><a href="chi-siamo.html" class="nav-link-item">Chi Siamo</a></li>
-                <li><a href="testi.html" class="nav-link-item">Testi</a></li>
-                <li><a href="contatti.html" class="nav-link-item">Contattaci</a></li>
-            </ul>
+    <div class="board board--solari rv" id="partenze" data-board>
+      <div class="board-top"><h3 class="board-title">Partenze <i>Departures</i></h3><span class="board-clock"><span class="flaps" data-clock data-w="5">--:--</span></span></div>
+      <div class="board-head" aria-hidden="true"><span></span><span>Data<i>Date</i></span><span>Ora<i>Time</i></span><span>Destinazione<i>Destination</i></span><span>Bin.<i>Plat.</i></span><span>Note<i>Remarks</i></span></div>
+      <div class="rows">
+<!-- Le date si aggiungono in EVENTS nel generatore. Dopo il concerto la riga si sposta da sola negli Arrivi. -->
+<a class="row" href="eventi/colli-fiorentini.html" data-date="2026-12-19" aria-label="Sabato 19 dicembre 2026, ore 19:00: Contest Colli Fiorentini — fuori gara, Casa del Popolo, Galluzzo">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Sab 19.12</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">19:00</span></span>
+  <span class="cell c-dest"><span class="flaps">Colli Fiorentini</span><span class="via"><span>Ferma a: Contest Colli Fiorentini — fuori gara · Casa del Popolo, Galluzzo</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">5</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>IN ORARIO</span></span>
+</a>
+        <div class="row row--empty" hidden>
+          <span class="lamp" aria-hidden="true"></span>
+          <span class="cell c-date"><span class="flaps" data-w="9"></span></span>
+          <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+          <span class="cell c-dest"><span class="flaps">Nuove date in arrivo</span><span class="via"><span>Stiamo sgranando accordi in sala prove · seguici su Instagram</span></span></span>
+          <span class="cell c-bin"><span class="flaps" data-w="2"></span></span>
+          <span class="cell c-note"><span class="flaps" data-w="11"></span></span>
         </div>
-    </nav>
-    <header>
-        <div class="logo-container">
-            <img src="img/logo.png" alt="BINARIO Logo">
-        </div>
-    </header>
-
-    <div class="container">
-
-        <section class="social-section">
-            <div class="social-links">
-                <!--a href="https://open.spotify.com" target="_blank" class="social-btn">Spotify</a-->
-                <a href="https://instagram.com/binario_band" target="_blank" class="social-btn">Instagram</a>
-                <a href="https://www.youtube.com/@binario_band3762" target="_blank" class="social-btn">YouTube</a>
-                <a href="https://www.facebook.com/binaro.band" target="_blank" class="social-btn">Facebook</a>
-                <a href="contatti.html" class="social-btn">Scrivici</a>
-            </div>
-        </section>
-        <!-- Sezione Chi Siamo (Home Page) -->
-        <section class="about-preview" style="
-            background: rgba(255, 255, 255, 0.03);
-            border-left: 4px solid #fdecc5;
-            border-radius: 0 12px 12px 0;
-            padding: 30px 25px;
-            margin-bottom: 50px;
-            transition: background 0.3s ease;
-        ">
-            <h2 style="
-                color: #fdecc5; 
-                font-size: 1.6rem; 
-                margin-bottom: 15px;
-                text-transform: uppercase;
-                letter-spacing: 2px;
-                border-bottom: 1px solid rgba(253, 236, 197, 0.15);
-                padding-bottom: 8px;
-            ">
-                Chi Siamo
-            </h2>
-            <p style="
-                color: #f5eedc; 
-                font-size: 1.05rem; 
-                line-height: 1.7; 
-                margin-bottom: 20px;
-            ">
-                Nati nel 2017 su un treno diretto a Praga, i <strong>BINARIO</strong> sono una band fiorentina in continuo movimento.
-            </p>
-            <div>
-                <a href="chi-siamo.html" class="event-btn" style="
-                    display: inline-block;
-                    padding: 10px 24px;
-                    font-size: 0.95rem;
-                ">
-                    Leggi di più &rarr;
-                </a>
-            </div>
-        </section>
-        <!-- Banner Testi Canzoni -->
-        <section class="lyrics-banner" style="
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(253, 236, 197, 0.2);
-            border-radius: 12px;
-            padding: 30px 20px;
-            text-align: center;
-            margin-bottom: 50px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        ">
-            <h3 style="
-                color: #fdecc5; 
-                font-size: 1.5rem; 
-                margin-bottom: 10px;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-            ">
-                Testi delle canzoni
-            </h3>
-            <p style="
-                color: #bfae93; 
-                margin-bottom: 20px; 
-                font-size: 0.95rem;
-            ">
-                Vuoi cantare con noi o sfogliare i testi dei nostri brani?
-            </p>
-            <div>
-                <a href="testi.html" class="event-btn" style="
-                    display: inline-block;
-                    padding: 12px 28px;
-                    font-size: 1rem;
-                ">
-                    Sfoglia l'indice dei testi &rarr;
-                </a>
-            </div>
-        </section>
-        <section class="events-section">
-            <h2 class="section-title">Prossimi Eventi</h2>
-            <div class="events-list">
-                <!--p style="color: #bfae93; font-style: italic; padding: 10px 0;">
-                    Al momento stiamo sgranando accordi in sala prove. Le prossime date usciranno a breve: rimani sintonizzato o seguici sui Social!
-                </p-->
-                <div class="event-card">
-                    <div class="event-details">
-                        <div class="event-date">Sabato 19 Dicembre 2026</div>
-                        <div class="event-title">Contest Colli Fiorentini 2026 - Fuori gara</div>
-                        <div class="event-location">Firenze</div>
-                    </div>
-                    <a href="eventi/colli-fiorentini.html" class="event-btn">Dettagli Evento</a>
-                </div>
-
-                
-
-            </div>
-        </section>
-
-        <section class="events-section past-events">
-            <h2 class="section-title">Eventi Passati</h2>
-            <div class="events-list">
-                
-                <div class="event-card">
-                    <div class="event-details">
-                        <div class="event-date">Domenica 26 Luglio 2026</div>
-                        <div class="event-title">Contest Fornace Sonora</div>
-                        <div class="event-location">Pistoia - Circolo ARCI Le Fornaci</div>
-                    </div>
-                    <a href="eventi/fornace-sonora.html" target="_blank" class="event-btn">Dettagli Evento</a>
-                </div>
-
-                <div class="event-card">
-                    <div class="event-details">
-                        <div class="event-date">Sabato 25 Luglio 2026</div>
-                        <div class="event-title">Contest Mugello Sonoro</div>
-                        <div class="event-location">Borgo San Lorenzo</div>
-                    </div>
-                    <a href="eventi/mugello-sonoro.html" class="event-btn">Dettagli Evento</a>
-                </div>
-                
-                <div class="event-card">
-                    <div class="event-details">
-                        <div class="event-date">Venerdì 03 Luglio 2026</div>
-                        <div class="event-title">Pullulat - Dove viaggiano le Storie</div>
-                        <div class="event-location">Circolo SMS San Michele a Torri</div>
-                    </div>
-                    <a href="https://www.instagram.com/p/DZhTqy1DJFD/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" class="event-btn">Dettagli Evento</a>
-                </div>
-                <div class="event-card">
-                    <div class="event-details">
-                        <div class="event-date">Sabato 18 Aprile 2026</div>
-                        <div class="event-title">Concerto per la Palestina</div>
-                        <div class="event-location">Centro Sociale "Il Pozzo"</div>
-                    </div>
-                    <a href="https://www.instagram.com/p/DZhTqy1DJFD/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" target="_blank" class="event-btn">Dettagli Evento</a>
-                </div>
-            </div>
-        </section>
-
+      </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 BINARIO. Tutti i diritti riservati. • <a href="privacy.html" style="color: inherit;">Privacy Policy</a></p>
-        <p>Contatti: <a href="contatti.html">Clicca qui</a></p>
-    </footer>
-    <script>
-        const navToggle = document.getElementById('navToggle');
-        const navMenu = document.getElementById('navMenu');
+    <div class="board board--solari board--past rv" id="arrivi" data-board>
+      <div class="board-top"><h3 class="board-title">Arrivi <i>Arrivals</i></h3></div>
+      <div class="board-head" aria-hidden="true"><span></span><span>Data<i>Date</i></span><span>Ora<i>Time</i></span><span>Destinazione<i>Destination</i></span><span>Bin.<i>Plat.</i></span><span>Note<i>Remarks</i></span></div>
+      <div class="rows">
+<a class="row" href="eventi/fornace-sonora.html" data-date="2026-07-26" aria-label="Domenica 26 luglio 2026, ore 21:30: Contest Fornace Sonora, Circolo ARCI Le Fornaci, Pistoia">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Dom 26.07</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">21:30</span></span>
+  <span class="cell c-dest"><span class="flaps">Fornace Sonora</span><span class="via"><span>Ferma a: Contest Fornace Sonora · Circolo ARCI Le Fornaci, Pistoia</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">4</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+<a class="row" href="eventi/mugello-sonoro.html" data-date="2026-07-25" aria-label="Sabato 25 luglio 2026, ore 21:30: Contest Mugello Sonoro, Foro Boario, Borgo San Lorenzo">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Sab 25.07</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">21:30</span></span>
+  <span class="cell c-dest"><span class="flaps">Mugello Sonoro</span><span class="via"><span>Ferma a: Contest Mugello Sonoro · Foro Boario, Borgo San Lorenzo</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">3</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+<a class="row" href="https://www.instagram.com/p/DZhTqy1DJFD/" target="_blank" rel="noopener" data-date="2026-07-03" aria-label="Venerdì 3 luglio 2026: Pullulat — Dove viaggiano le storie, Circolo SMS, San Michele a Torri">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Ven 03.07</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+  <span class="cell c-dest"><span class="flaps">Pullulat</span><span class="via"><span>Ferma a: Pullulat — Dove viaggiano le storie · Circolo SMS, San Michele a Torri</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">2</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+<a class="row" href="https://www.instagram.com/p/DZhTqy1DJFD/" target="_blank" rel="noopener" data-date="2026-04-18" aria-label="Sabato 18 aprile 2026: Concerto per la Palestina, Centro Sociale «Il Pozzo», Firenze">
+  <span class="lamp" aria-hidden="true"></span>
+  <span class="cell c-date"><span class="flaps" data-w="9">Sab 18.04</span></span>
+  <span class="cell c-time"><span class="flaps" data-w="5">--:--</span></span>
+  <span class="cell c-dest"><span class="flaps">Concerto per la Palestina</span><span class="via"><span>Ferma a: Concerto per la Palestina · Centro Sociale «Il Pozzo», Firenze</span></span></span>
+  <span class="cell c-bin"><span class="flaps" data-w="2" data-align="right">1</span></span>
+  <span class="cell c-note"><span class="flaps" data-w="11" data-note>SUONATO</span></span>
+</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-        if (navToggle && navMenu) {
-            navToggle.addEventListener('click', () => {
-                navMenu.classList.toggle('active');
-            });
-        }
-    </script>
+<section class="section paper" id="storia">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">La storia</p><h2 class="h-display">Nati su un treno <em>diretto a Praga</em>.</h2></div>
+      <a class="link-arrow" href="chi-siamo.html">Tutta la storia →</a>
+    </div>
+    <ol class="stations">
+<li class="station rv"><span class="station-year">2017</span><h3>Il treno</h3><p>Sassonia, un treno da Berlino a Praga. Jacopo e Andrea hanno 21 anni, un basso, una chitarra e qualche ora di viaggio davanti. Lì decidono di mettere su una band.</p></li>
+<li class="station rv rv-d1"><span class="station-year">2017 — 2025</span><h3>Gli anni di mezzo</h3><p>Per un po’ la formazione non sta ferma: c’è chi entra, chi esce e chi dopo qualche anno ritorna. Cambiano i suoni e le facce, ma la band, in qualche modo, resta sempre lei.</p></li>
+<li class="station rv rv-d2"><span class="station-year">marzo 2026</span><h3>In sei</h3><p>La formazione trova la sua quadra e finalmente usciamo dalla sala prove. Da allora ci trovate nei circoli ARCI, alle feste di paese e a qualche contest.</p></li>
+    </ol>
+    <div class="about-split">
+      <figure class="rv">
+        <img src="assets/img/band-live.jpg" alt="I Binario dal vivo in una sala con scaffali pieni di libri" width="1442" height="808" loading="lazy">
+      </figure>
+      <div class="rv rv-d1">
+        <p class="pull">Brani originali, in italiano, incastrati da qualche parte tra rock, indie e cantautorato.</p>
+        <p class="lead">Siamo in sei e suoniamo solo roba nostra. Ci trovate più facilmente in un circolino ARCI che in un palazzetto.</p>
+        <a class="btn" href="chi-siamo.html">Chi siamo <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">La formazione</p><h2 class="h-display">Siamo in sei.</h2></div>
+    </div>
+    <ul class="lineup lineup--ig">
+<li class="rv"><figure class="member">
+  <img src="assets/img/ig-matteo.jpg" alt="Matteo Crinò, voce" width="800" height="1000" loading="lazy">
+  <figcaption><span class="nick hand">il ministro</span><span class="name">Matteo Crinò</span><span class="role">Voce</span></figcaption>
+</figure></li>
+<li class="rv rv-d1"><figure class="member">
+  <img src="assets/img/ig-lapo.jpg" alt="Lapo Querci, tastiere" width="800" height="1000" loading="lazy">
+  <figcaption><span class="nick hand">il maestro</span><span class="name">Lapo Querci</span><span class="role">Tastiere</span></figcaption>
+</figure></li>
+<li class="rv rv-d2"><figure class="member">
+  <img src="assets/img/ig-gazza.jpg" alt="Francesco Gazzaniga, batteria" width="800" height="1000" loading="lazy">
+  <figcaption><span class="nick hand">Gazza</span><span class="name">Francesco Gazzaniga</span><span class="role">Batteria</span></figcaption>
+</figure></li>
+<li class="rv"><figure class="member">
+  <img src="assets/img/ig-jacopo.jpg" alt="Jacopo D&#x27;Aniello, basso" width="800" height="1000" loading="lazy">
+  <figcaption><span class="nick hand">il lello</span><span class="name">Jacopo D&#x27;Aniello</span><span class="role">Basso</span></figcaption>
+</figure></li>
+<li class="rv rv-d1"><figure class="member">
+  <img src="assets/img/ig-andrea.jpg" alt="Andrea Bonacorsi, chitarra" width="800" height="1000" loading="lazy">
+  <figcaption><span class="nick hand">il bonac</span><span class="name">Andrea Bonacorsi</span><span class="role">Chitarra</span></figcaption>
+</figure></li>
+<li class="rv rv-d2"><figure class="member">
+  <img src="assets/img/ig-marco.jpg" alt="Marco Ricci, chitarra" width="800" height="1000" loading="lazy">
+  <figcaption><span class="nick hand">il sommo</span><span class="name">Marco Ricci</span><span class="role">Chitarra</span></figcaption>
+</figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section paper" id="testi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Testi</p><h2 class="h-display">Canta con noi.</h2></div>
+      <p class="lead" style="margin:0">Così almeno il ritornello lo sapete.</p>
+    </div>
+    <ol class="songs"><li><a href="testi/attico.html"><span><span class="song-t">Attico</span><span class="song-first">Ho costruito un attico in mezzo ad un sogno…</span></span><span class="go">Leggi →</span></a></li>
+<li><a href="testi/bellezza.html"><span><span class="song-t">Bellezza</span><span class="song-first">Indifferente al fascino…</span></span><span class="go">Leggi →</span></a></li>
+<li><a href="testi/carrefour.html"><span><span class="song-t">Carrefour</span><span class="song-first">Noi siamo soltanto percezione…</span></span><span class="go">Leggi →</span></a></li>
+<li><a href="testi/dopo_tutto.html"><span><span class="song-t">Dopo tutto</span><span class="song-first">Dopo tutto questo tempo sembra ieri…</span></span><span class="go">Leggi →</span></a></li>
+<li><a href="testi/godot.html"><span><span class="song-t">Godot</span><span class="song-first">Mi guardo intorno, non c&#x27;è nessuno…</span></span><span class="go">Leggi →</span></a></li>
+<li><a href="testi/siamo_fatti.html"><span><span class="song-t">(Siamo) fatti per star bene</span><span class="song-first">Siamo fatti per star bene…</span></span><span class="go">Leggi →</span></a></li>
+<li><a href="testi/silvia.html"><span><span class="song-t">Silvia</span><span class="song-first">C&#x27;è un&#x27;altra persona che…</span></span><span class="go">Leggi →</span></a></li></ol>
+  </div>
+</section>
+
+<section class="section cta">
+  <div class="wrap">
+    <img class="cta-glyph rv" src="assets/img/glyph-yellow.png" alt="" width="319" height="415">
+    <h2 class="h-display rv">Ci fate suonare?</h2>
+    <p class="lead rv rv-d1">Circoli, festival, feste di paese: se c’è una presa di corrente, ne parliamo.</p>
+    <div class="btn-row rv rv-d2">
+      <a class="btn" href="contatti.html">Scrivici <span class="arr">→</span></a>
+      <a class="btn btn--ghost" href="https://instagram.com/binario_band" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <img src="assets/img/logo.png" alt="" width="1286" height="415">
+      <p class="tag">Canzoni rigorosamente artigianali, vere e quasi sempre inutili.</p>
+      <p>Indie rock da Firenze, dal 2017.</p>
+    </div>
+    <div>
+      <ul class="social"><li><a href="https://instagram.com/binario_band" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.youtube.com/@binario_band3762" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li><li><a href="https://www.facebook.com/binario.band" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3z"/></svg></a></li></ul>
+      <div class="foot-links"><a href="contatti.html">Scrivici</a><a href="privacy.html">Privacy</a><span>© 2026 BINARIO</span></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
