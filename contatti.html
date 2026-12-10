@@ -1,87 +1,343 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contatti — BINARIO</title>
-<meta name="description" content="Contatta i BINARIO per booking, concerti, stampa o anche solo per un saluto.">
-<link rel="canonical" href="https://binario.band/contatti.html">
-<meta name="theme-color" content="#14120f">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="BINARIO">
-<meta property="og:locale" content="it_IT">
-<meta property="og:url" content="https://binario.band/contatti.html">
-<meta property="og:title" content="Contatti — BINARIO">
-<meta property="og:description" content="Contatta i BINARIO per booking, concerti, stampa o anche solo per un saluto.">
-<meta property="og:image" content="https://binario.band/assets/img/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/jost-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add("js")</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti - BINARIO</title>
+    <meta name="description" content="Contatta i BINARIO per concerti, booking, interviste o un saluto. La band indie/rock fiorentina risponde direttamente qui.">
+    
+    <!-- Meta Tag Social (Open Graph) -->
+    <meta property="og:title" content="Contatti - BINARIO">
+    <meta property="og:description" content="Vuoi portarci a suonare nel tuo locale o evento? Scrivici direttamente dal sito!">
+    <meta property="og:image" content="https://binario.band/img/band.png">
+    <meta property="og:url" content="https://binario.band/contatti.html">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    
+    <style>
+        :root {
+            --bg-color: #12100e;
+            --text-color: #f5eedc;
+            --accent-color: #fdecc5;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(253, 236, 197, 0.2);
+        }
+        /* --- NAVBAR GLOBALE BINARIO --- */
+        .main-nav {
+            background-color: rgba(18, 16, 14, 0.95);
+            border-bottom: 1px solid rgba(253, 236, 197, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px); /* Effetto sfocato elegante allo scorrimento */
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 30px;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link-item {
+            color: #f5eedc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.25s ease;
+        }
+
+        .nav-link-item:hover,
+        .nav-link-item.active {
+            color: #fdecc5;
+            border-bottom: 2px solid #fdecc5;
+        }
+
+        /* Tasto Menu Hamburger (Mobile) */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fdecc5;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive per Smartphone */
+        @media (max-width: 680px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: #12100e;
+                border-bottom: 1px solid rgba(253, 236, 197, 0.2);
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px 10px;
+        }
+
+        .logo-container img {
+            width: 280px;
+            height: auto;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #bfae93;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        /* --- STILI DEL FORM --- */
+        .contact-form {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: #12100e;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #fff8e7;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+    </style>
+
+    <!-- SEO Schema.org per il form contatti / band -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicGroup",
+      "name": "BINARIO",
+      "url": "https://binario.band",
+      "email": "info@binario.band",
+      "sameAs": [
+        "https://instagram.com/binario_band",
+        "https://www.youtube.com/@binario_band3762",
+        "https://www.facebook.com/binaro.band"
+      ]
+    }
+    </script>
 </head>
 <body>
-<a class="skip" href="#main">Vai al contenuto</a>
-<header class="site-head always-solid">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="BINARIO — home"><img src="assets/img/logo.png" alt="BINARIO" width="1286" height="415"></a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-    <ul class="nav" id="nav"><li><a href="index.html#live">Live</a></li><li><a href="chi-siamo.html">La band</a></li><li><a href="testi.html">Testi</a></li><li><a href="contatti.html" aria-current="page">Contatti</a></li></ul>
-  </div>
-</header>
-<main id="main">
+    <!-- NAVBAR -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="img/logo-trasp.png" alt="BINARIO Logo">
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Apri Menu">
+                ☰
+            </button>
 
-<section class="page-head">
-  <div class="wrap">
-    <a class="crumb" href="index.html">← Home</a>
-    <p class="eyebrow">Contatti</p>
-    <h1 class="h-display">Scrivici, <em>rispondiamo</em>.</h1>
-  </div>
-</section>
-<section class="section" style="padding-top:0">
-  <div class="wrap contact-grid">
-    <div class="contact-aside">
-      <p class="lead" style="color:var(--paper)">Vuoi organizzare un live, proporci una data, mandarci un’ingiunzione di pagamento o dirci quanto la musica indie sia sopravvalutata?</p>
-      <p>Compila il modulo: il messaggio arriva direttamente a tutta la band. Oppure scrivici a</p>
-      <p class="mail"><a data-mail="info|binario.band" href="#">info [chiocciola] binario.band</a></p>
-      <p>Per le cose veloci c’è anche Instagram.</p>
-      <ul class="social"><li><a href="https://instagram.com/binario_band" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.youtube.com/@binario_band3762" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li><li><a href="https://www.facebook.com/binario.band" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3z"/></svg></a></li></ul>
-    </div>
-    <form class="form" action="https://formspree.io/f/xgogrqlk" method="POST">
-      <div class="row">
-        <div class="field"><label for="name">Nome / locale</label><input id="name" name="name" placeholder="Mario Rossi / Circolo ARCI" required autocomplete="name"></div>
-        <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" placeholder="nome@esempio.it" required autocomplete="email"></div>
-      </div>
-      <div class="field"><label for="motive">Motivo</label>
-        <select id="motive" name="motive">
-          <option value="Booking / Concerto">Booking / proposta concerto</option>
-          <option value="Stampa / Intervista">Stampa / intervista</option>
-          <option value="Un saluto">Un saluto / un’opinione</option>
-        </select></div>
-      <div class="field"><label for="message">Messaggio</label><textarea id="message" name="message" rows="6" placeholder="Scrivi qui…" required></textarea></div>
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-      <div><button class="btn" type="submit">Invia messaggio <span class="arr">→</span></button></div>
-      <small>Inviando accetti che i dati del modulo vengano usati solo per risponderti. <a href="privacy.html">Privacy</a>.</small>
-    </form>
-  </div>
-</section>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link-item">Home</a></li>
+                <li><a href="chi-siamo.html" class="nav-link-item">Chi Siamo</a></li>
+                <li><a href="testi.html" class="nav-link-item">Testi</a></li>
+                <li><a href="contatti.html" class="nav-link-item">Contatti</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header>
+        <div class="logo-container">
+            <a href="index.html"><img src="img/logo.png" alt="BINARIO Logo"></a>
+        </div>
+    </header>
 
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div>
-      <img src="assets/img/logo.png" alt="" width="1286" height="415">
-      <p class="tag">Canzoni rigorosamente artigianali, vere e quasi sempre inutili.</p>
-      <p>Indie rock da Firenze, dal 2017.</p>
+    <div class="container">
+
+        <a href="index.html" class="nav-link">&larr; Torna alla Home</a>
+
+        <h1 class="page-title">Scrivici</h1>
+        
+        <p class="intro-text">
+            Vuoi organizzare un live, proporci una data, inviarci un'ingiunzione di pagamento o semplicemente dirci quanto la musica indie sia sopravvalutata? Compila il form qui sotto.
+        </p>
+
+        <!-- SOSTITUISCI 'TUO_ENDPOINT_FORMSPREE' CON IL TUO ID DI FORMSPREE -->
+        <form class="contact-form" action="https://formspree.io/f/xgogrqlk" method="POST">
+            
+            <div class="form-group">
+                <label for="name">Il tuo Nome / Nome del Locale</label>
+                <input type="text" id="name" name="name" placeholder="Es. Mario Rossi / Circolo ARCI" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Indirizzo Email</label>
+                <input type="email" id="email" name="email" placeholder="nome@esempio.it" required>
+            </div>
+
+            <div class="form-group">
+                <label for="motive">Motivo del contatto</label>
+                <select id="motive" name="motive">
+                    <option value="Booking / Concerto">Booking / Proposta Concerto</option>
+                    <option value="Stampa / Intervista">Ufficio Stampa / Intervista</option>
+                    <option value="Un saluto">Un saluto / Opinione</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Messaggio</label>
+                <textarea id="message" name="message" rows="5" placeholder="Scrivi qui il tuo messaggio..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Invia Messaggio &rarr;</button>
+
+        </form>
+
     </div>
-    <div>
-      <ul class="social"><li><a href="https://instagram.com/binario_band" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.youtube.com/@binario_band3762" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li><li><a href="https://www.facebook.com/binario.band" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3z"/></svg></a></li></ul>
-      <div class="foot-links"><a href="contatti.html">Scrivici</a><a href="privacy.html">Privacy</a><span>© 2026 BINARIO</span></div>
-    </div>
-  </div>
-</footer>
-<script src="assets/site.js" defer></script>
+
+    <footer>
+        <p>&copy; 2026 BINARIO • <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
 </body>
 </html>
