@@ -3,7 +3,8 @@
 # Legge i testi delle canzoni da testi/*.html (sito attuale) e scrive il nuovo sito in new/.
 # ANTEPRIMA = True: sito di prova in /new/, nascosto ai motori di ricerca.
 # Quando la band approva: ANTEPRIMA = False e il sito viene scritto nella root.
-import re, html, os, sys
+import re, html, os, sys, datetime
+OGGI = datetime.date.today().isoformat()
 
 SRC = sys.argv[1]            # cartella del sito attuale
 ANTEPRIMA = True
@@ -29,7 +30,8 @@ MEMBERS = [  # foto, nome, soprannome, ruolo
     ("marco", "Marco Ricci", "il sommo", "Chitarra"),
 ]
 SETLIST = ["attico", "dopo_tutto", "carrefour", "silvia", "bellezza", "godot"]
-EVENTS = [  # data ISO, giorno, ora, titolo, luogo, città, link, pagina interna?
+EVENTS = [  # data ISO, giorno, ora, titolo, luogo, città, link, pagina interna?   (le date future vanno da sole in "Partenze")
+    ("2026-12-19", "Sab", "19:00", "Contest Colli Fiorentini — fuori gara", "Casa del Popolo", "Galluzzo", "eventi/colli-fiorentini.html", True),
     ("2026-07-26", "Dom", "21:30", "Contest Fornace Sonora", "Circolo ARCI Le Fornaci", "Pistoia", "eventi/fornace-sonora.html", True),
     ("2026-07-25", "Sab", "21:30", "Contest Mugello Sonoro", "Foro Boario", "Borgo San Lorenzo", "eventi/mugello-sonoro.html", True),
     ("2026-07-03", "Ven", "", "Pullulat — Dove viaggiano le storie", "Circolo SMS", "San Michele a Torri", "https://www.instagram.com/p/DZhTqy1DJFD/", False),
@@ -241,9 +243,9 @@ home_body = f'''
       <table>
         <thead><tr><th>Data</th><th>Ora</th><th>Destinazione</th><th>Luogo</th><th></th></tr></thead>
         <tbody>
-<!-- NUOVE DATE: copia una riga <tr> dalla tabella "Arrivi" qui sotto e incollala qui.
-     Dopo la data del concerto, la riga si sposta da sola negli Arrivi. -->
-          <tr class="empty"><td colspan="5"><span class="blink">In arrivo</span>&nbsp;&nbsp; Nuove date in arrivo: stiamo sgranando accordi in sala prove. Resta sintonizzato su <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</td></tr>
+<!-- Le date si aggiungono in EVENTS nel generatore. Dopo il concerto la riga si sposta da sola negli Arrivi. -->
+{board_rows(sorted(ev for ev in EVENTS if ev[0] >= OGGI), False)}
+          <tr class="empty"{" hidden" if any(ev[0] >= OGGI for ev in EVENTS) else ""}><td colspan="5"><span class="blink">In arrivo</span>&nbsp;&nbsp; Nuove date in arrivo: stiamo sgranando accordi in sala prove. Resta sintonizzato su <a href="{IG}" target="_blank" rel="noopener">Instagram</a>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -253,7 +255,7 @@ home_body = f'''
       <table>
         <thead><tr><th>Data</th><th>Ora</th><th>Fermata</th><th>Luogo</th><th></th></tr></thead>
         <tbody>
-{board_rows(EVENTS, True)}
+{board_rows([ev for ev in EVENTS if ev[0] < OGGI], True)}
         </tbody>
       </table>
     </div>
@@ -418,9 +420,10 @@ for i, (slug, t) in enumerate(SONGS):
     page(f"testi/{slug}.html", f"{t} (testo)", f"Testo di «{t}» dei BINARIO. {LYR[slug][1]}…", body, current="testi", solid=True)
 
 # ------------------------------------------------------------------ eventi
-def event_page(slug, iso, giorno, ora, titolo, luogo, citta, info_label, info_url, map_url):
+def event_page(slug, iso, giorno, ora, titolo, luogo, citta, info_label, info_url, map_url, setlist=SETLIST):
     y, m, d = iso.split("-")
-    setl = "\n".join(f'<li><a href="../testi/{s}.html">{e(TITLE[s])}</a></li>' for s in SETLIST)
+    # in scaletta: slug di una canzone (con testo) oppure testo libero, es. una cover (senza link)
+    setl = "\n".join(f'<li><a href="../testi/{s}.html">{e(TITLE[s])}</a></li>' if s in TITLE else f'<li><span class="cover">{e(s)}</span></li>' for s in setlist)
     body = f'''
 <section class="page-head" style="padding-bottom:clamp(60px,8vw,100px)">
   <div class="wrap" style="max-width:980px">
@@ -469,6 +472,10 @@ def event_page(slug, iso, giorno, ora, titolo, luogo, citta, info_label, info_ur
          f"BINARIO live a {citta}, {luogo}: {GIORNI[giorno].lower()} {int(d)} {MESI_LUNGHI[int(m)]} {y}, ore {ora}. Ingresso gratuito. Scaletta e testi della serata.",
          body, current="live", solid=True)
 
+event_page("colli-fiorentini", "2026-12-19", "Sab", "19:00", "Colli Fiorentini 2026 · fuori gara", "Casa del Popolo", "Galluzzo",
+           "Il circolo", "https://www.facebook.com/p/Casa-del-Popolo-del-Galluzzo-Circolo-ARCI-100054525111715/",
+           "https://maps.app.goo.gl/xW4LVBWmDSgLcPDS8",
+           setlist=["dopo_tutto", "silvia", "Monna Lisa (cover)", "carrefour", "godot"])
 event_page("fornace-sonora", "2026-07-26", "Dom", "21:30", "Fornace Sonora 2026", "Circolo ARCI Le Fornaci", "Pistoia",
            "Il circolo", "https://www.circololefornaci.it/", "https://maps.app.goo.gl/XDhQvtkNYvWdY7xH9")
 event_page("mugello-sonoro", "2026-07-25", "Sab", "21:30", "Mugello Sonoro Music Contest", "Foro Boario", "Borgo San Lorenzo",
