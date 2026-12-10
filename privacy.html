@@ -1,140 +1,69 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Informativa privacy">
-    <title>Privacy Policy - BINARIO</title>
-    <style>
-        /* --- NAVBAR GLOBALE BINARIO --- */
-        .main-nav {
-            background-color: rgba(18, 16, 14, 0.95);
-            border-bottom: 1px solid rgba(253, 236, 197, 0.2);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(5px); /* Effetto sfocato elegante allo scorrimento */
-        }
-
-        .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo img {
-            height: 30px;
-            width: auto;
-            vertical-align: middle;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-link-item {
-            color: #f5eedc;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.25s ease;
-        }
-
-        .nav-link-item:hover,
-        .nav-link-item.active {
-            color: #fdecc5;
-            border-bottom: 2px solid #fdecc5;
-        }
-
-        /* Tasto Menu Hamburger (Mobile) */
-        .nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #fdecc5;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Responsive per Smartphone */
-        @media (max-width: 680px) {
-            .nav-toggle {
-                display: block;
-            }
-
-            .nav-menu {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                background-color: #12100e;
-                border-bottom: 1px solid rgba(253, 236, 197, 0.2);
-                padding: 15px 20px;
-                gap: 15px;
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-        }
-        body { background-color: #12100e; color: #f5eedc; font-family: sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; line-height: 1.6; }
-        h1 { color: #fdecc5; }
-        a { color: #fdecc5; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — BINARIO</title>
+<meta name="description" content="Informativa privacy del sito dei BINARIO.">
+<link rel="canonical" href="https://binario.band/privacy.html">
+<meta name="theme-color" content="#14120f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BINARIO">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://binario.band/privacy.html">
+<meta property="og:title" content="Privacy — BINARIO">
+<meta property="og:description" content="Informativa privacy del sito dei BINARIO.">
+<meta property="og:image" content="https://binario.band/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <img src="img/logo-trasp.png" alt="BINARIO Logo">
-            </a>
-            
-            <button class="nav-toggle" id="navToggle" aria-label="Apri Menu">
-                ☰
-            </button>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head always-solid">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BINARIO — home"><img src="assets/img/logo.png" alt="BINARIO" width="1286" height="415"></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <ul class="nav" id="nav"><li><a href="index.html#live">Live</a></li><li><a href="chi-siamo.html">La band</a></li><li><a href="testi.html">Testi</a></li><li><a href="contatti.html">Contatti</a></li></ul>
+  </div>
+</header>
+<main id="main">
 
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link-item">Home</a></li>
-                <li><a href="chi-siamo.html" class="nav-link-item">Chi Siamo</a></li>
-                <li><a href="testi.html" class="nav-link-item">Testi</a></li>
-                <li><a href="contatti.html" class="nav-link-item">Contatti</a></li>
-            </ul>
-        </div>
-    </nav>
-    <h1>Informativa sulla Privacy</h1>
-    <p>Questo sito web è un sito informativo e non raccoglie dati personali dei visitatori.</p>
-    
-    <h3>Cookie</h3>
-    <p>Questo sito non utilizza cookie di profilazione né cookie di tracciamento di terze parti.</p>
+<section class="page-head">
+  <div class="wrap prose">
+    <a class="crumb" href="index.html">← Home</a>
+    <p class="eyebrow">Privacy</p>
+    <h1 class="h-display">Informativa privacy</h1>
+    <p>Questo è un sito informativo. Non usa cookie di profilazione né strumenti di tracciamento o statistiche di terze parti. I caratteri tipografici sono ospitati direttamente sul sito.</p>
+    <h2>Modulo di contatto</h2>
+    <p>Se ci scrivi tramite il modulo nella pagina Contatti, nome, email e messaggio vengono trasmessi tramite il servizio Formspree e ci arrivano via email. Li usiamo solo per risponderti e non li cediamo a nessuno.</p>
+    <h2>Dati di navigazione</h2>
+    <p>I sistemi che fanno funzionare il sito acquisiscono, nel normale esercizio, alcuni dati (come gli indirizzi IP) la cui trasmissione è implicita nei protocolli di Internet. Sono gestiti dal provider di hosting solo per motivi tecnici e di sicurezza.</p>
+    <h2>Preferenze di lettura</h2>
+    <p>Nelle pagine dei testi, la dimensione del carattere e la “modalità palco” vengono ricordate nel tuo browser (localStorage). Non vengono inviate a nessuno.</p>
+    <h2>Titolare</h2>
+    <p>BINARIO. Per qualsiasi richiesta sui tuoi dati scrivi a <a data-mail="info|binario.band" href="#">info [chiocciola] binario.band</a> o usa la <a href="contatti.html">pagina Contatti</a>.</p>
+  </div>
+</section>
 
-    <h3>Dati di Navigazione</h3>
-    <p>I sistemi informatici e le procedure software preposte al funzionamento di questo sito web acquisiscono, nel corso del loro normale esercizio, alcuni dati personali (come gli indirizzi IP) la cui trasmissione è implicita nell'uso dei protocolli di comunicazione di Internet. Tali dati sono gestiti direttamente dal provider di hosting esclusivamente per motivi tecnici e di sicurezza del server.</p>
-
-    <h3>Titolare del Trattamento</h3>
-    <p>Per qualsiasi informazione puoi contattarci all'indirizzo email: <strong>info@binario.band</strong></p>
-
-    <p><a href="index.html">&larr; Torna alla Home</a></p>
-    <script>
-        const navToggle = document.getElementById('navToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        if (navToggle && navMenu) {
-            navToggle.addEventListener('click', () => {
-                navMenu.classList.toggle('active');
-            });
-        }
-    </script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <img src="assets/img/logo.png" alt="" width="1286" height="415">
+      <p class="tag">Canzoni rigorosamente artigianali, vere e quasi sempre inutili.</p>
+      <p>Indie rock da Firenze, dal 2017.</p>
+    </div>
+    <div>
+      <ul class="social"><li><a href="https://instagram.com/binario_band" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.youtube.com/@binario_band3762" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li><li><a href="https://www.facebook.com/binario.band" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3z"/></svg></a></li></ul>
+      <div class="foot-links"><a href="contatti.html">Scrivici</a><a href="privacy.html">Privacy</a><span>© 2026 BINARIO</span></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

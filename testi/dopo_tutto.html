@@ -1,311 +1,102 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Testo della canzone Dopo tutto dei Binario">
-    <title>Dopo tutto</title>
-    <link rel="icon" type="image/png" href="../img/favicon.png">
-    
-    <style>
-        /* =========================================================
-           1. STILI PER LA SCHERMATA (PC, Smartphone, Tablet)
-           ========================================================= */
-        :root {
-            --bg-color: #12100e;
-            --text-color: #f5eedc;
-            --accent-color: #fdecc5;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --border-color: rgba(253, 236, 197, 0.2);
-            --font-size-base: 18px;
-        }
-
-        body.high-contrast {
-            --bg-color: #000000;
-            --text-color: #ffffff;
-            --accent-color: #ffff00;
-            --card-bg: #111111;
-            --border-color: #ffff00;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-size: var(--font-size-base);
-            line-height: 1.8;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        header {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .logo-container img {
-            width: 200px;
-            height: auto;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 20px;
-            width: 100%;
-        }
-
-        /* BARRA CONTROLLI ACCESSIBILITÀ E STAMPA */
-        .accessibility-bar {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
-
-        .acc-btn {
-            background-color: transparent;
-            color: var(--accent-color);
-            border: 1px solid var(--accent-color);
-            padding: 5px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        .acc-btn:hover {
-            background-color: var(--accent-color);
-            color: #000;
-        }
-
-        /* LAYOUT TESTO CANZONE */
-        .song-header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 15px;
-        }
-
-        .song-title {
-            font-size: 2.2em;
-            color: var(--accent-color);
-        }
-
-        .song-lyrics {
-            white-space: pre-line;
-            font-size: 1em;
-            margin-bottom: 40px;
-        }
-
-        .nav-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        footer {
-            margin-top: auto;
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
-        
-        /* --- Stile per i link nei testi delle canzoni (Schermo) --- */
-        .song-lyrics a {
-            color: inherit !important;      /* Eredita il colore del testo circostante (#f5eedc) */
-            text-decoration: underline !important; /* Forza la sottolineatura */
-            /*font-weight: bold !important;    /* Forza il grassetto */
-            transition: opacity 0.2s ease; /* Opzionale: un leggero effetto al passaggio del mouse */
-        }
-
-        /* Opzionale: Effetto al passaggio del mouse per far capire che è cliccabile */
-        .song-lyrics a:hover {
-            opacity: 0.7;
-        }
-
-        /* --- Stile per i link nella STAMPA (@media print) --- */
-        @media print {
-            .song-lyrics a {
-                color: #000000 !important;      /* In stampa lo vogliamo nero */
-                text-decoration: underline !important;
-                /*font-weight: bold !important;*/
-                background: transparent !important;
-            }
-            
-            /* Opzionale: Nascondere l'URL che alcuni browser aggiungono dopo il link in stampa */
-            .song-lyrics a[href]:after {
-                content: none !important;
-            }
-        }
-
-        /* =========================================================
-           2. REGOLE ESCLUSIVE PER LA STAMPA A4 (PDF o Carta)
-           ========================================================= */
-        @media print {
-            @page {
-                size: A4 portrait;
-                margin: 20mm 15mm; /* Margini standard A4 */
-            }
-
-            body {
-                background-color: #ffffff !important;
-                color: #000000 !important;
-                font-size: 12pt !important;
-                line-height: 1.5 !important;
-            }
-
-            /* Nascondiamo quello che non serve su carta */
-            .nav-link, 
-            .accessibility-bar, 
-            footer {
-                display: none !important;
-            }
-
-            /* Layout della testata in stampa */
-            header {
-                padding: 0;
-                margin-bottom: 30px;
-                position: relative;
-                text-align: left;
-            }
-
-            /* Logo Posizionato in alto a destra */
-            .logo-container img {
-                position: absolute;
-                top: 0;
-                right: 0;
-                width: 140px; /* Dimensione ottimale per A4 */
-                filter: grayscale(100%); /* Opzionale: evita spreco di inchiostro colore */
-            }
-
-            .container {
-                max-width: 100%;
-                padding: 0;
-            }
-
-            /* Titolo al Centro */
-            .song-header {
-                border-bottom: 2px solid #000000;
-                padding-bottom: 10px;
-                margin-top: 20px;
-                text-align: center;
-            }
-
-            .song-title {
-                color: #000000 !important;
-                font-size: 22pt;
-                font-weight: bold;
-                text-align: center;
-            }
-
-            .song-lyrics {
-                color: #000000 !important;
-                font-size: 11pt;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dopo tutto (testo) — BINARIO</title>
+<meta name="description" content="Testo di «Dopo tutto» dei BINARIO. Dopo tutto questo tempo sembra ieri…">
+<link rel="canonical" href="https://binario.band/testi/dopo_tutto.html">
+<meta name="theme-color" content="#14120f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BINARIO">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://binario.band/testi/dopo_tutto.html">
+<meta property="og:title" content="Dopo tutto (testo) — BINARIO">
+<meta property="og:description" content="Testo di «Dopo tutto» dei BINARIO. Dopo tutto questo tempo sembra ieri…">
+<meta property="og:image" content="https://binario.band/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/fraunces-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jost-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="site-head always-solid">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="BINARIO — home"><img src="../assets/img/logo.png" alt="BINARIO" width="1286" height="415"></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <ul class="nav" id="nav"><li><a href="../index.html#live">Live</a></li><li><a href="../chi-siamo.html">La band</a></li><li><a href="../testi.html" aria-current="page">Testi</a></li><li><a href="../contatti.html">Contatti</a></li></ul>
+  </div>
+</header>
+<main id="main">
 
-    <header>
-        <div class="logo-container">
-            <a href="../index.html"><img src="../img/logo.png" alt="BINARIO Logo"></a>
-        </div>
+<article class="paper lyric-page">
+  <div class="lyric-wrap">
+    <header class="lyric-head">
+      
+      <a class="crumb" href="../testi.html">← Tutti i testi</a>
+      <span class="lyric-no">04 / 07</span>
+      <h1>Dopo tutto</h1>
+      <div class="tools" role="toolbar" aria-label="Opzioni di lettura">
+        <button class="tool" data-tool="minus" aria-label="Riduci il testo">A−</button>
+        <button class="tool" data-tool="plus" aria-label="Ingrandisci il testo">A+</button>
+        <button class="tool" data-tool="stage" aria-pressed="false">Modalità palco</button>
+        <button class="tool" data-tool="print">Stampa A4</button>
+      </div>
     </header>
-
-    <div class="container">
-        
-        <a href="../testi.html" class="nav-link">&larr; Torna all'indice dei testi</a>
-
-        <!-- Controlli Accessibilità e Stampa -->
-        <div class="accessibility-bar">
-            <span>Accessibilità:</span>
-            <button class="acc-btn" onclick="changeFontSize(-2)">A-</button>
-            <button class="acc-btn" onclick="changeFontSize(2)">A+</button>
-            <button class="acc-btn" onclick="toggleContrast()">Alto Contrasto</button>
-            <button class="acc-btn" onclick="window.print()">🖨️ Stampa A4</button>
-        </div>
-
-        <div class="song-header">
-            <h1 class="song-title">Dopo tutto</h1>
-        </div>
-
-        <!-- Testo Canzone -->
-        <div class="song-lyrics">Dopo tutto questo tempo sembra ieri
-            un plettro, tra le dita e tu sei là 
-            Scandisci coi tuoi passi i miei pensieri
-            e una chitarra suona <a href="carrefour.html">Carrefour</a> 
-            
-            Me ne resto per un attimo sospeso
-            tra l'ennesimo ricordo e un dejavù 
-            faccio a botte coi fantasmi del passato 
-            e in ogni mia ferita ci sei tu
-            
-            <b>Non mi chiedi mai come sto
-            Dici sempre "No, adesso no"
-            Cerco un senso dove non c'è 
-            Questa notte mi porta da te</b>
-                        
-            Il tramonto ha ucciso il cielo ed io, Tristano, 
-            rivivo nei ricordi di un errore
-            ma l'alba si fa cielo ed io, Narciso, 
-            raccolgo le sue forme in un sorriso
-            Ma l'alba si fa cielo ed io, Narciso, 
-            mi tuffo nell'abisso e cerco te
-            
-            <b>Non mi chiedi mai come sto
-            Dici sempre "No, adesso no"
-            Cerco un senso dove non c'è 
-            Questa notte mi porta da te
-
-            Se ti volti io ci sarò
-            Non resisto ai tuoi "non so"
-            Trovo un senso dove non c'è 
-            Questa notte mi vesto di te</b>
-            
-            <i>Vado di fretta, non so dove andare
-            Vado di fretta, non so cosa dire
-            Ho perso le chiavi del mio cuore
-            Ho perso la testa per te</i> 
-        </div>
-
+    <div class="lyrics">
+<p>Dopo tutto questo tempo sembra ieri<br>
+un plettro, tra le dita e tu sei là<br>
+Scandisci coi tuoi passi i miei pensieri<br>
+e una chitarra suona <a href="carrefour.html">Carrefour</a></p>
+<p>Me ne resto per un attimo sospeso<br>
+tra l'ennesimo ricordo e un dejavù<br>
+faccio a botte coi fantasmi del passato<br>
+e in ogni mia ferita ci sei tu</p>
+<p class="rit">Non mi chiedi mai come sto<br>
+Dici sempre "No, adesso no"<br>
+Cerco un senso dove non c'è<br>
+Questa notte mi porta da te</p>
+<p>Il tramonto ha ucciso il cielo ed io, Tristano,<br>
+rivivo nei ricordi di un errore<br>
+ma l'alba si fa cielo ed io, Narciso,<br>
+raccolgo le sue forme in un sorriso<br>
+Ma l'alba si fa cielo ed io, Narciso,<br>
+mi tuffo nell'abisso e cerco te</p>
+<p class="rit">Non mi chiedi mai come sto<br>
+Dici sempre "No, adesso no"<br>
+Cerco un senso dove non c'è<br>
+Questa notte mi porta da te</p>
+<p class="rit">Se ti volti io ci sarò<br>
+Non resisto ai tuoi "non so"<br>
+Trovo un senso dove non c'è<br>
+Questa notte mi vesto di te</p>
+<p class="spec">Vado di fretta, non so dove andare<br>
+Vado di fretta, non so cosa dire<br>
+Ho perso le chiavi del mio cuore<br>
+Ho perso la testa per te</p>
     </div>
+    <nav class="song-nav" aria-label="Altri testi"><a href="carrefour.html"><small>← Precedente</small><span>Carrefour</span></a><a class="next" href="godot.html"><small>Successivo →</small><span>Godot</span></a></nav>
+  </div>
+</article>
 
-    <footer>
-        <p>&copy; 2026 BINARIO</p>
-    </footer>
-
-    <script>
-        let currentFontSize = 18;
-
-        function changeFontSize(delta) {
-            currentFontSize += delta;
-            if(currentFontSize < 14) currentFontSize = 14;
-            if(currentFontSize > 32) currentFontSize = 32;
-            document.body.style.setProperty('--font-size-base', currentFontSize + 'px');
-        }
-
-        function toggleContrast() {
-            document.body.classList.toggle('high-contrast');
-        }
-    </script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <img src="../assets/img/logo.png" alt="" width="1286" height="415">
+      <p class="tag">Canzoni rigorosamente artigianali, vere e quasi sempre inutili.</p>
+      <p>Indie rock da Firenze, dal 2017.</p>
+    </div>
+    <div>
+      <ul class="social"><li><a href="https://instagram.com/binario_band" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="https://www.youtube.com/@binario_band3762" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li><li><a href="https://www.facebook.com/binario.band" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3z"/></svg></a></li></ul>
+      <div class="foot-links"><a href="../contatti.html">Scrivici</a><a href="../privacy.html">Privacy</a><span>© 2026 BINARIO</span></div>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
