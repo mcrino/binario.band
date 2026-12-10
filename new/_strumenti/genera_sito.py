@@ -205,9 +205,9 @@ members_html = "\n".join(f'''<li class="rv{' rv-d' + str(i % 3) if i % 3 else ''
 LINEUP_CLS = " lineup--ig" if FOTO_SEGNAPOSTO else ""
 
 STORY = [
-    ("2017", "La partenza", "Da qualche parte in mezzo alle foreste sassoni, su un treno che collega Berlino a Praga, Jacopo e Andrea decidono di fare una band. Hanno 21 anni, un basso e una chitarra."),
-    ("2017 — 2025", "Le coincidenze", "La legge di conservazione della massa vale anche per i Binario: negli anni la band muta, cambia formazione, cambia pelle e suoni. Qualcuno sale, qualcuno scende, qualcuno torna."),
-    ("marzo 2026", "Il binario giusto", "La formazione trova la sua quadra. È il momento di uscire dalla sala prove: circolini ARCI, feste di paese, contest. Solo brani originali, in italiano."),
+    ("2017", "Il treno", "Sassonia, un treno da Berlino a Praga. Jacopo e Andrea hanno 21 anni, un basso, una chitarra e qualche ora di viaggio davanti. Lì decidono di mettere su una band."),
+    ("2017 — 2025", "Gli anni di mezzo", "Per un po’ la formazione non sta ferma: c’è chi entra, chi esce e chi dopo qualche anno ritorna. Cambiano i suoni e le facce, ma la band, in qualche modo, resta sempre lei."),
+    ("marzo 2026", "In sei", "La formazione trova la sua quadra e finalmente usciamo dalla sala prove. Da allora ci trovate nei circoli ARCI, alle feste di paese e a qualche contest."),
 ]
 stations_html = "\n".join(f'''<li class="station rv{' rv-d' + str(i) if i else ''}"><span class="station-year">{y}</span><h3>{t}</h3><p>{p}</p></li>''' for i, (y, t, p) in enumerate(STORY))
 
@@ -225,8 +225,8 @@ home_body = f'''
       </div>
     </div>
     <figure class="hero-photo rv">
-      <img src="{{R}}assets/img/treno.jpg" alt="Paesaggio verde visto dal finestrino di un treno in corsa, con il simbolo del binario disegnato a mano" width="1080" height="1350" fetchpriority="high">
-      <figcaption class="hand">da qualche parte tra Berlino e Praga</figcaption>
+      <img src="{{R}}assets/img/treno.jpg" alt="Colline viste dal finestrino di un treno, con il simbolo del binario disegnato sopra a mano" width="1080" height="1350" fetchpriority="high">
+      <figcaption class="hand">non è la Sassonia, ma rende l’idea</figcaption>
     </figure>
   </div>
 </section>
@@ -234,8 +234,8 @@ home_body = f'''
 <section class="section" id="live" style="padding-top:clamp(40px,6vw,80px)">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Live</p><h2 class="h-display">Partenze &amp; arrivi</h2></div>
-      <a class="link-arrow" href="{IG}" target="_blank" rel="noopener">Aggiornamenti su Instagram →</a>
+      <div><p class="eyebrow">Live</p><h2 class="h-display">Dove suoniamo</h2></div>
+      <a class="link-arrow" href="{IG}" target="_blank" rel="noopener">Le date escono prima su Instagram →</a>
     </div>
 
     <div class="board rv" id="partenze">
@@ -273,13 +273,12 @@ home_body = f'''
     </ol>
     <div class="about-split">
       <figure class="rv">
-        <img src="{{R}}assets/img/band-live.jpg" alt="I Binario dal vivo in una sala piena di libri" width="1442" height="808" loading="lazy">
-        <figcaption class="hand">sala prove, ma con il pubblico</figcaption>
+        <img src="{{R}}assets/img/band-live.jpg" alt="I Binario dal vivo in una sala con scaffali pieni di libri" width="1442" height="808" loading="lazy">
       </figure>
       <div class="rv rv-d1">
-        <p class="pull">Un posto tra rock, indie e cantautorato, dove le canzoni si scrivono a mano.</p>
-        <p class="lead">Sei persone, un repertorio solo originale e in italiano. Il nostro habitat naturale: i circolini ARCI e le feste di paese.</p>
-        <a class="btn" href="chi-siamo.html">Conosci la band <span class="arr">→</span></a>
+        <p class="pull">Brani originali, in italiano, incastrati da qualche parte tra rock, indie e cantautorato.</p>
+        <p class="lead">Siamo in sei e suoniamo solo roba nostra. Ci trovate più facilmente in un circolino ARCI che in un palazzetto.</p>
+        <a class="btn" href="chi-siamo.html">Chi siamo <span class="arr">→</span></a>
       </div>
     </div>
   </div>
@@ -288,7 +287,7 @@ home_body = f'''
 <section class="section" id="band">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">La formazione</p><h2 class="h-display">Sei fermate <em>obbligatorie</em>.</h2></div>
+      <div><p class="eyebrow">La formazione</p><h2 class="h-display">Siamo in sei.</h2></div>
     </div>
     <ul class="lineup{LINEUP_CLS}">
 {members_html}
@@ -299,8 +298,8 @@ home_body = f'''
 <section class="section paper" id="testi">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Il quaderno dei testi</p><h2 class="h-display">Canta <em>con noi</em>.</h2></div>
-      <p class="lead" style="margin:0">Tutti i testi, da leggere, stampare o tenere sul telefono sotto il palco.</p>
+      <div><p class="eyebrow">Testi</p><h2 class="h-display">Canta con noi.</h2></div>
+      <p class="lead" style="margin:0">Così almeno il ritornello lo sapete.</p>
     </div>
     {song_list()}
   </div>
@@ -309,8 +308,8 @@ home_body = f'''
 <section class="section cta">
   <div class="wrap">
     <img class="cta-glyph rv" src="{{R}}assets/img/glyph-yellow.png" alt="" width="319" height="415">
-    <h2 class="h-display rv">Vuoi i Binario <em>sul tuo palco</em>?</h2>
-    <p class="lead rv rv-d1">Circoli, festival, feste di paese, matrimoni coraggiosi. Scrivici e ci mettiamo in viaggio.</p>
+    <h2 class="h-display rv">Ci fate suonare?</h2>
+    <p class="lead rv rv-d1">Circoli, festival, feste di paese: se c’è una presa di corrente, ne parliamo.</p>
     <div class="btn-row rv rv-d2">
       <a class="btn" href="contatti.html">Scrivici <span class="arr">→</span></a>
       <a class="btn btn--ghost" href="{IG}" target="_blank" rel="noopener">Instagram</a>
@@ -332,8 +331,8 @@ about_body = f'''
   <div class="wrap">
     <a class="crumb" href="{{R}}index.html">← Home</a>
     <p class="eyebrow">La band</p>
-    <h1 class="h-display">Partiti in due, <em>arrivati in sei</em>.</h1>
-    <p class="lead">Una band fiorentina in continuo movimento, nata nel 2017 da qualche parte su un treno diretto a Praga.</p>
+    <h1 class="h-display">Chi siamo</h1>
+    <p class="lead">Nati nel 2017 su un treno diretto a Praga, i Binario sono una band fiorentina in continuo movimento.</p>
   </div>
 </section>
 <section class="paper section">
@@ -343,7 +342,7 @@ about_body = f'''
     </ol>
     <div class="about-split">
       <figure class="rv">
-        <img src="{{R}}assets/img/band-live.jpg" alt="I Binario dal vivo" width="1442" height="808" loading="lazy">
+        <img src="{{R}}assets/img/band-live.jpg" alt="I Binario dal vivo in una sala con scaffali pieni di libri" width="1442" height="808" loading="lazy">
       </figure>
       <div class="rv rv-d1">
         <p class="pull">Sul palco portiamo canzoni rigorosamente artigianali, vere e quasi sempre inutili.</p>
@@ -354,7 +353,7 @@ about_body = f'''
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">La formazione</p><h2 class="h-display">Chi suona <em>cosa</em>.</h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">La formazione</p><h2 class="h-display">Chi suona cosa.</h2></div></div>
     <ul class="lineup{LINEUP_CLS}">
 {members_html}
     </ul>
@@ -362,7 +361,8 @@ about_body = f'''
 </section>
 <section class="section paper cta">
   <div class="wrap">
-    <h2 class="h-display">Ci vediamo <em>sotto il palco</em>.</h2>
+    <h2 class="h-display">Vieni a sentirci.</h2>
+    <p class="lead">È il modo migliore per conoscerci.</p>
     <div class="btn-row"><a class="btn" href="{{R}}index.html#live">Prossime date <span class="arr">→</span></a><a class="btn btn--ghost" href="{{R}}contatti.html">Scrivici</a></div>
   </div>
 </section>
@@ -374,9 +374,9 @@ testi_body = f'''
 <section class="page-head">
   <div class="wrap">
     <a class="crumb" href="{{R}}index.html">← Home</a>
-    <p class="eyebrow">Il quaderno dei testi</p>
-    <h1 class="h-display">Canta <em>con noi</em>.</h1>
-    <p class="lead">Sette canzoni, scritte a mano. Ogni testo si può ingrandire, leggere in modalità palco o stampare su un foglio A4.</p>
+    <p class="eyebrow">Testi</p>
+    <h1 class="h-display">Canta con noi.</h1>
+    <p class="lead">Tutti i nostri testi. Potete ingrandirli, stamparli o passare alla modalità palco: sfondo nero e caratteri enormi, per leggere anche al buio sotto il palco.</p>
   </div>
 </section>
 <section class="section paper" style="padding-top:clamp(50px,7vw,90px)">
@@ -393,7 +393,7 @@ for i, (slug, t) in enumerate(SONGS):
     nxt = SONGS[i + 1] if i < len(SONGS) - 1 else None
     nav = '<nav class="song-nav" aria-label="Altri testi">'
     nav += f'<a href="{prev[0]}.html"><small>← Precedente</small><span>{e(prev[1])}</span></a>' if prev else "<span></span>"
-    nav += f'<a class="next" href="{nxt[0]}.html"><small>Successivo →</small><span>{e(nxt[1])}</span></a>' if nxt else '<a class="next" href="../testi.html"><small>Fine del quaderno</small><span>Tutti i testi</span></a>'
+    nav += f'<a class="next" href="{nxt[0]}.html"><small>Successivo →</small><span>{e(nxt[1])}</span></a>' if nxt else '<a class="next" href="../testi.html"><small>Era l’ultima</small><span>Tutti i testi</span></a>'
     nav += "</nav>"
     body = f'''
 <article class="paper lyric-page">
@@ -458,7 +458,7 @@ def event_page(slug, iso, giorno, ora, titolo, luogo, citta, info_label, info_ur
 </section>
 <section class="section" style="padding-top:0">
   <div class="wrap" style="max-width:980px">
-    <div class="sec-head"><div><p class="eyebrow">Scaletta della serata</p><h2 class="h-display">Tocca un brano, <em>leggi il testo</em>.</h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">Scaletta della serata</p><h2 class="h-display">In scaletta</h2></div><p class="lead" style="margin:0">Tocca un titolo per leggere il testo.</p></div>
     <ol class="setlist">
 {setl}
     </ol>
@@ -488,16 +488,16 @@ contact_body = f'''
   <div class="wrap">
     <a class="crumb" href="{{R}}index.html">← Home</a>
     <p class="eyebrow">Contatti</p>
-    <h1 class="h-display">Scrivici, <em>rispondiamo</em>.</h1>
+    <h1 class="h-display">Scrivici</h1>
   </div>
 </section>
 <section class="section" style="padding-top:0">
   <div class="wrap contact-grid">
     <div class="contact-aside">
       <p class="lead" style="color:var(--paper)">Vuoi organizzare un live, proporci una data, mandarci un’ingiunzione di pagamento o dirci quanto la musica indie sia sopravvalutata?</p>
-      <p>Compila il modulo: il messaggio arriva direttamente a tutta la band. Oppure scrivici a</p>
+      <p>Il modulo arriva a tutti e sei. Se preferisci l’email:</p>
       <p class="mail"><a data-mail="{EMAIL_U}|{EMAIL_D}" href="#">{EMAIL_U} [chiocciola] {EMAIL_D}</a></p>
-      <p>Per le cose veloci c’è anche Instagram.</p>
+      <p>Per le cose al volo, scrivici su Instagram.</p>
       {social("{R}")}
     </div>
     <form class="form" action="https://formspree.io/f/xgogrqlk" method="POST">
@@ -548,8 +548,8 @@ nf_body = '''
   <div class="wrap">
     <img class="cta-glyph" src="/assets/img/glyph-yellow.png" alt="" width="319" height="415">
     <p class="eyebrow" style="justify-content:center">Errore 404 · binario morto</p>
-    <h1 class="h-display">Questa pagina <em>non esiste</em>.</h1>
-    <p class="lead">Non è mai esistita, forse non esisterà mai. Dai retta a noi: torna in stazione.</p>
+    <h1 class="h-display">Questa pagina non esiste.</h1>
+    <p class="lead">Non è mai esistita, forse non esisterà mai. Dai retta a noi: torna alla home.</p>
     <div class="btn-row"><a class="btn" href="/">Torna alla home <span class="arr">→</span></a><a class="btn btn--ghost" href="/testi.html">Leggi i testi</a></div>
   </div>
 </section>
