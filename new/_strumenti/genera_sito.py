@@ -1,10 +1,13 @@
 # Genera il sito BINARIO.
-# Uso:  python _strumenti/genera_sito.py .   (dalla cartella del sito)
-# I testi delle canzoni vengono letti da old/testi/*.html.
+# Uso (dalla root del repository):  python new/_strumenti/genera_sito.py .
+# Legge i testi delle canzoni da testi/*.html (sito attuale) e scrive il nuovo sito in new/.
+# ANTEPRIMA = True: sito di prova in /new/, nascosto ai motori di ricerca.
+# Quando la band approva: ANTEPRIMA = False e il sito viene scritto nella root.
 import re, html, os, sys
 
 SRC = sys.argv[1]            # cartella del sito attuale
-OUT = SRC
+ANTEPRIMA = True
+OUT = os.path.join(SRC, "new") if ANTEPRIMA else SRC
 SITE = "https://binario.band"
 
 # ------------------------------------------------------------------ dati
@@ -64,6 +67,7 @@ def page(path, title, desc, body, current="", body_class="", head_extra="", soli
     canon = SITE + "/" + ("" if path == "index.html" else path)
     nav = [("index.html#live", "Live", "live"), ("chi-siamo.html", "La band", "band"),
            ("testi.html", "Testi", "testi"), ("contatti.html", "Contatti", "contatti")]
+    NOINDEX = '\n<meta name="robots" content="noindex, nofollow">' if ANTEPRIMA else ""
     nav_html = "".join(
         f'<li><a href="{r}{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a></li>' for h, t, k in nav)
     full_title = title if title.startswith("BINARIO") else f"{title} — BINARIO"
@@ -75,7 +79,7 @@ def page(path, title, desc, body, current="", body_class="", head_extra="", soli
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#14120f">
+<meta name="theme-color" content="#14120f">{NOINDEX}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BINARIO">
 <meta property="og:locale" content="it_IT">
@@ -127,7 +131,7 @@ def page(path, title, desc, body, current="", body_class="", head_extra="", soli
 
 # ------------------------------------------------------------------ testi: lettura dalle pagine attuali
 def read_lyrics(slug):
-    s = open(os.path.join(SRC, "old", "testi", slug + ".html"), encoding="utf-8").read()
+    s = open(os.path.join(SRC, "testi", slug + ".html"), encoding="utf-8").read()
     raw = re.search(r'<div class="song-lyrics">(.*?)</div>', s, re.S).group(1)
     raw = raw.replace("<p>", "").replace("</p>", "\n\n")
     blocks, cur, mode, start_mode = [], [], None, None
@@ -543,10 +547,13 @@ nf_body = '''
   </div>
 </section>
 '''
-page("404.html", "Pagina non trovata", "Pagina non trovata.", nf_body, solid=True, absolute=True)
+if not ANTEPRIMA:  # la 404 di GitHub Pages vale solo nella root
+    page("404.html", "Pagina non trovata", "Pagina non trovata.", nf_body, solid=True, absolute=True)
 print("ok")
 
 # ------------------------------------------------------------------ robots e sitemap
+if ANTEPRIMA:
+    print("anteprima: niente robots/sitemap"); raise SystemExit
 pages = ["", "chi-siamo.html", "testi.html", "contatti.html", "privacy.html", "eventi/fornace-sonora.html", "eventi/mugello-sonoro.html"] + [f"testi/{s}.html" for s, _ in SONGS]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

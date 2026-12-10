@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /old/
-Disallow: /_strumenti/
-
-Sitemap: https://binario.band/sitemap.xml
