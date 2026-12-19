@@ -1,4 +1,4 @@
-INDICE: attico, bellezza, carrefour, dopo_tutto, godot, siamo_fatti, silvia.
+INDICE: attico, bellezza, carrefour, dopo-tutto, godot, siamo-fatti, silvia.
 
 --- BRANO 1: ATTICO (testi/attico.html) ---
 <!DOCTYPE html>

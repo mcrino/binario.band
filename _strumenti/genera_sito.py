@@ -16,9 +16,9 @@ SONGS = [  # slug, titolo
     ("attico", "Attico"),
     ("bellezza", "Bellezza"),
     ("carrefour", "Carrefour"),
-    ("dopo_tutto", "Dopo tutto"),
+    ("dopo-tutto", "Dopo tutto"),
     ("godot", "Godot"),
-    ("siamo_fatti", "(Siamo) fatti per star bene"),
+    ("siamo-fatti", "(Siamo) fatti per star bene"),
     ("silvia", "Silvia"),
 ]
 MEMBERS = [  # foto, nome, soprannome, ruolo
@@ -29,7 +29,7 @@ MEMBERS = [  # foto, nome, soprannome, ruolo
     ("andrea", "Andrea Bonacorsi", "il bonac", "Chitarra"),
     ("marco", "Marco Ricci", "il sommo", "Chitarra"),
 ]
-SETLIST = ["attico", "dopo_tutto", "carrefour", "silvia", "bellezza", "godot"]
+SETLIST = ["attico", "dopo-tutto", "carrefour", "silvia", "bellezza", "godot"]
 EVENTS = [  # data ISO, giorno, ora, titolo, luogo, città, link, pagina interna?   (le date future vanno da sole in "Partenze")
     ("2026-12-19", "Sab", "19:00", "Contest Colli Fiorentini — fuori gara", "Casa del Popolo", "Galluzzo", "eventi/colli-fiorentini.html", True),
     ("2026-07-26", "Dom", "21:30", "Contest Fornace Sonora", "Circolo ARCI Le Fornaci", "Pistoia", "eventi/fornace-sonora.html", True),
@@ -496,7 +496,7 @@ def event_page(slug, iso, giorno, ora, titolo, luogo, citta, info_label, info_ur
 event_page("colli-fiorentini", "2026-12-19", "Sab", "19:00", "Colli Fiorentini 2026 · fuori gara", "Casa del Popolo", "Galluzzo",
            "Il circolo", "https://www.facebook.com/p/Casa-del-Popolo-del-Galluzzo-Circolo-ARCI-100054525111715/",
            "https://maps.app.goo.gl/xW4LVBWmDSgLcPDS8",
-           setlist=["dopo_tutto", "silvia", "Monna Lisa (cover)", "carrefour", "godot"])
+           setlist=["dopo-tutto", "silvia", "Monna Lisa (cover)", "carrefour", "godot"])
 event_page("fornace-sonora", "2026-07-26", "Dom", "21:30", "Fornace Sonora 2026", "Circolo ARCI Le Fornaci", "Pistoia",
            "Il circolo", "https://www.circololefornaci.it/", "https://maps.app.goo.gl/XDhQvtkNYvWdY7xH9")
 event_page("mugello-sonoro", "2026-07-25", "Sab", "21:30", "Mugello Sonoro Music Contest", "Foro Boario", "Borgo San Lorenzo",
