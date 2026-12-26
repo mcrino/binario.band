@@ -30,7 +30,7 @@ MEMBERS = [  # foto, nome, soprannome, ruolo
     ("marco", "Marco Ricci", "il sommo", "Chitarra"),
 ]
 SETLIST = ["attico", "dopo-tutto", "carrefour", "silvia", "bellezza", "godot"]
-EVENTS = [  # data ISO, giorno, ora, titolo, luogo, città, link, pagina interna?   (le date future vanno da sole in "Partenze")
+EVENTS = [  # data ISO, giorno, ora, titolo, luogo, città, link, pagina interna?   (le date future vanno da sole in "Arrivi")
     ("2026-12-19", "Sab", "19:00", "Contest Colli Fiorentini — fuori gara", "Casa del Popolo", "Galluzzo", "eventi/colli-fiorentini.html", True),
     ("2026-07-26", "Dom", "21:30", "Contest Fornace Sonora", "Circolo ARCI Le Fornaci", "Pistoia", "eventi/fornace-sonora.html", True),
     ("2026-07-25", "Sab", "21:30", "Contest Mugello Sonoro", "Foro Boario", "Borgo San Lorenzo", "eventi/mugello-sonoro.html", True),
@@ -256,11 +256,11 @@ home_body = f'''
       <a class="link-arrow" href="{IG}" target="_blank" rel="noopener">Le date escono prima su Instagram →</a>
     </div>
 
-    <div class="board board--{STILE_TABELLONE} rv" id="partenze" data-board>
-      <div class="board-top"><h3 class="board-title">Partenze <i>Departures</i></h3><span class="board-clock"><span class="flaps" data-clock data-w="5">--:--</span></span></div>
+    <div class="board board--{STILE_TABELLONE} rv" id="arrivi" data-board>
+      <div class="board-top"><h3 class="board-title">Arrivi <i>Arrivals</i></h3><span class="board-clock"><span class="flaps" data-clock data-w="5">--:--</span></span></div>
       {BOARD_HEAD}
       <div class="rows">
-<!-- Le date si aggiungono in EVENTS nel generatore. Dopo il concerto la riga si sposta da sola negli Arrivi. -->
+<!-- Le date si aggiungono in EVENTS nel generatore. Dopo il concerto la riga si sposta da sola nelle Partenze. -->
 {board_rows(sorted(ev for ev in EVENTS if ev[0] >= OGGI), False)}
         <div class="row row--empty"{" hidden" if any(ev[0] >= OGGI for ev in EVENTS) else ""}>
           <span class="lamp" aria-hidden="true"></span>
@@ -273,8 +273,8 @@ home_body = f'''
       </div>
     </div>
 
-    <div class="board board--{STILE_TABELLONE} board--past rv" id="arrivi" data-board>
-      <div class="board-top"><h3 class="board-title">Arrivi <i>Arrivals</i></h3></div>
+    <div class="board board--{STILE_TABELLONE} board--past rv" id="partenze" data-board>
+      <div class="board-top"><h3 class="board-title">Partenze <i>Departures</i></h3></div>
       {BOARD_HEAD}
       <div class="rows">
 {board_rows([ev for ev in EVENTS if ev[0] < OGGI], True)}

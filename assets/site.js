@@ -39,8 +39,8 @@
   }
 
   /* ===== TABELLONE ===== */
-  var depRows = document.querySelector("#partenze .rows");
-  var arrRows = document.querySelector("#arrivi .rows");
+  var depRows = document.querySelector("#arrivi .rows");
+  var arrRows = document.querySelector("#partenze .rows");
   var boards = document.querySelectorAll("[data-board]");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -51,7 +51,7 @@
     b.classList.add("board--" + styleParam);
   });
 
-  /* le date passate scivolano da "Partenze" ad "Arrivi"; le note si aggiornano da sole */
+  /* le date passate scivolano da "Arrivi" a "Partenze"; le note si aggiornano da sole */
   if (depRows && arrRows) {
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var setNote = function (row, txt) { var n = row.querySelector("[data-note]"); if (n) n.textContent = txt; };
