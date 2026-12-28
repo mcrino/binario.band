@@ -619,9 +619,11 @@ body.stage .lyric-head, body.stage .song-nav { border-color: #333; }
   body { background: #fff !important; color: #000 !important; font-size: 11pt; }
   body::after, .site-head, .site-foot, .tools, .song-nav, .crumb, .skip { display: none !important; }
   .paper { background: #fff !important; color: #000 !important; }
+  .lyric-page { min-height: 0; }
+  .lyric-wrap { max-width: none; padding: 0; }
   .lyric-head { padding: 0 0 8mm; margin-bottom: 8mm; border-color: #000; }
   .lyric-head h1 { font-size: 30pt; }
-  .lyrics { --ls: 12pt !important; line-height: 1.5; columns: 2; column-gap: 12mm; }
+  .lyrics { --ls: 12pt !important; line-height: 1.4; columns: 2; column-gap: 12mm; padding-bottom: 0; }
   .lyrics p { break-inside: avoid; margin-bottom: 1.1em; }
   .lyrics .rit { border-color: #000; }
   .lyrics .rit::before { position: static; display: block; color: #000; }
