@@ -1117,7 +1117,7 @@ INDICE: attico, bellezza, carrefour, dopo-tutto, godot, siamo-fatti, silvia.
             e una chitarra suona <a href="carrefour.html">Carrefour</a> 
             
             Me ne resto per un attimo sospeso
-            tra l'ennesimo ricordo e un dejavù 
+            tra l'ennesimo ricordo e un déjà-vu 
             faccio a botte coi fantasmi del passato 
             e in ogni mia ferita ci sei tu
             
@@ -1427,12 +1427,12 @@ INDICE: attico, bellezza, carrefour, dopo-tutto, godot, siamo-fatti, silvia.
 
             <b>Sai che c'è?
             Il mondo gira anche senza di te!
-            Si però non si può
+            Sì però non si può
             stare fermi aspettando Godot
 
             Sai che c'è?
             Il mondo gira anche senza di te!
-            Si però non si può
+            Sì però non si può
             stare fermi aspettando Godot</b>
         </div>
 

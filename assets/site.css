@@ -469,6 +469,7 @@ body::after {
 .lyric-head { padding: clamp(48px, 8vw, 96px) 0 clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--line-paper); margin-bottom: clamp(32px, 5vw, 56px); }
 .lyric-no { font: 600 .8rem/1 var(--f-mono); letter-spacing: .1em; color: var(--muted-paper); }
 .lyric-head h1 { font: 380 clamp(3rem, 10vw, 6.5rem)/.95 var(--f-serif); font-variation-settings: "opsz" 72, "SOFT" 100; letter-spacing: -.02em; margin: 14px 0 0; text-wrap: balance; }
+.lyric-by { font: 500 1.05rem/1.3 var(--f-sans); color: var(--muted-paper); margin: 16px 0 0; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
 .tool {
   font: 600 .72rem/1 var(--f-sans); letter-spacing: .14em; text-transform: uppercase;
@@ -508,7 +509,7 @@ body.stage .lyrics .rit::before { color: var(--yellow); }
 body.stage .lyrics .spec { color: #ddd; }
 body.stage .tool { color: #fff; border-color: #444; }
 body.stage .tool[aria-pressed="true"] { background: var(--yellow); color: #000; border-color: var(--yellow); }
-body.stage .lyric-no, body.stage .crumb, body.stage .song-nav small { color: #999; }
+body.stage .lyric-no, body.stage .lyric-by, body.stage .crumb, body.stage .song-nav small { color: #999; }
 body.stage .song-nav a { color: #fff; }
 body.stage .lyric-head, body.stage .song-nav { border-color: #333; }
 
@@ -623,6 +624,7 @@ body.stage .lyric-head, body.stage .song-nav { border-color: #333; }
   .lyric-wrap { max-width: none; padding: 0; }
   .lyric-head { padding: 0 0 8mm; margin-bottom: 8mm; border-color: #000; }
   .lyric-head h1 { font-size: 30pt; }
+  .lyric-by { font-size: 11pt; margin-top: 3mm; color: #000; }
   .lyrics { --ls: 12pt !important; line-height: 1.4; columns: 2; column-gap: 12mm; padding-bottom: 0; }
   .lyrics p { break-inside: avoid; margin-bottom: 1.1em; }
   .lyrics .rit { border-color: #000; }
